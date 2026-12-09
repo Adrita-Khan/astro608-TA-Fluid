@@ -1,0 +1,305 @@
+<chapter title="Constitutive equations" pages="16–27">
+<div class="box roadmap"><p class="bt">What this part does</p>
+<p>The conservation laws hold for steel, honey and air alike, so they cannot by themselves predict any of them. <b>Constitutive equations</b> add the identity of the material: how stress responds to deformation, how pressure and energy depend on density and temperature, and how heat flows.</p>
+<ol class="flow"><li>Count unknowns</li><li>Newtonian stress law</li><li>Navier–Stokes</li><li>Viscosities</li><li>Equations of state</li><li>Heat conduction</li></ol></div>
+
+<h2 id="s3-map">Part 3 mind map</h2>
+<p>Selecting an entry opens the place where it is explained. <b>Recall mode</b> hides the details for self-testing.</p>
+<mindmap>
+= Constitutive equations :: Material laws turn universal conservation statements into a solvable model of a particular fluid
+# Closure @@ n1-3
+- 14 unknowns, 5 equations @@ n1-3
+- Phenomenology plus symmetry @@ n1-3
+# Newtonian fluid @@ n1-3-1
+- Linear stress–strain-rate law @@ n1-3-1
+- Isotropy: 81 constants become 2 @@ n1-3-1a
+- Shear $\mu$ and bulk $\zeta$ @@ n1-3-1
+# Navier–Stokes @@ n1-3-3
+- Force $-\nabla p+(\zeta+\mu/3)\nabla\nabla\cdot\vb u+\mu\nabla^2\vb u$ @@ n1-3-2
+- Kinematic viscosity $\nu=\mu/\rho$ @@ n1-3-3
+# Viscosity in practice @@ n1-3-4
+- Water about 1 mPa s @@ n1-3-4
+- Shear-thinning, thickening, yield stress @@ n1-3-5
+- Time dependence: thixotropy, rheopexy @@ n1-3-5
+- Stokes assumption $\zeta=0$ is special @@ n1-3-6
+# Equations of state @@ n1-3-7
+- Thermal $p(\rho,T)$, caloric $e(\rho,T)$ @@ n1-3-7
+- Ideal gas @@ n1-3-7
+- Entropy form and second law @@ n1-3-7a
+# Heat conduction @@ n1-3-8
+- Fourier $\vb q=-k\nabla T$ @@ n1-3-8
+- Heat equation, $\sqrt{\alpha t}$ spreading @@ n1-3-8
+- Cattaneo: finite speed @@ n1-3-8a
+* Conservation laws are exact; constitutive laws are approximations with a range of validity.
+* Symmetry and the second law restrict what a material law may look like.
+* Dilute gases are the rare case where the coefficients follow from molecular physics.
+</mindmap>
+<flow title="How the argument runs">
+a: 14 unknowns but 5 equations @@ n1-3
+b: Stress law, giving Navier–Stokes @@ n1-3-3
+c: Equations of state @@ n1-3-7
+d: Heat-flux law @@ n1-3-8
+f*: A closed set of equations @@ n1-4
+a > b
+a > c
+a > d
+b > f
+c > f
+d > f
+</flow>
+
+<h2 id="n1-3">1.3 Constitutive equations</h2>
+<p>The equations derived so far are valid for solids and fluids alike, and the system is <b>not closed</b>. <mark>The unknowns number 14: density $\rho$ (1), velocity $u_i$ (3), the symmetric stress $\sigma_{ij}$ (6), internal energy $e$ (1) and heat flux $q_i$ (3). There are only 5 equations: one for mass, three for momentum and one for energy.</mark> (Angular momentum has already been used to cut $\sigma_{ij}$ from 9 components to 6.)</p>
+<div class="box margin"><p class="bt">Handwritten note (p. 16)</p><p>Fluid unknowns: $\rho,u,\sigma_{ij},e,q_i$ (14). Equations (conservation): 5.</p></div>
+<fig name="closure">Fourteen unknowns, five conservation laws: nine relations must come from material physics.</fig>
+<p>The missing relations are the <b>constitutive equations</b>. They are not as fundamental as the conservation laws. In principle they specify the type of fluid and encode its microscopic structure. In practice they are often obtained phenomenologically, by fitting experiments with forms constrained by <b>Galilean invariance, rotational invariance and the second law of thermodynamics</b>.</p>
+
+<h3 id="n1-3-1">1.3.1 Newtonian fluids ★</h3>
+<div class="box margin"><p class="bt">Handwritten note (p. 17)</p><p>A fluid whose viscous stress is linearly proportional to the rate of strain (velocity gradient). Shear rate $\epsilon_{ij}=\tfrac12(\pd_jv_i+\pd_iv_j)$ ∝ shear stress.</p></div>
+<p>Classical models postulate a relation between the stress $\boldsymbol\sigma$ and the rate of strain $\boldsymbol\epsilon$. It defines the macroscopic properties and so provides a <b>rheological model</b>. (Rheology, the science of flow, was named in 1920 by Bingham and Reiner after <i>panta rhei</i>, "everything flows".)</p>
+<p>The least demanding assumption, going back to Newton, is that <mark>the stress–strain-rate relation is linear</mark>:</p>
+$$\sigma_{ij}=C_{ijkl}\,\epsilon_{kl}+\sigma^{(0)}_{ij},\tag{1.51}$$
+<p>where $C_{ijkl}$ is the fourth-order <b>constitutive tensor</b> (called the viscosity tensor in fluids, the elasticity or stiffness tensor in solids) and $\sigma^{(0)}_{ij}$ is the stress present without any deformation rate. In a fluid at rest, $\boldsymbol\epsilon=0$, the normal stress on any surface is the <b>thermodynamic pressure</b> $p$, compressive:</p>
+$$\sigma^{(0)}_{ij}=-p\,\delta_{ij},\tag{1.52}$$
+<p>so that the stress due to motion is</p>
+$$\tau_{ij}=C_{ijkl}\,\epsilon_{kl}.\tag{1.53}$$
+<div class="box check"><p class="bt">Check this in the notes (the symbol τ in eqs. 1.15 and 1.53)</p><p>On page 9, $\tau_{ij}=\sigma_{ij}+p_{\rm m}\delta_{ij}$ is the <b>deviatoric</b> (traceless) stress. In (1.53), $\tau_{ij}=\sigma_{ij}+p\,\delta_{ij}$ is the <b>viscous</b> stress, measured from the thermodynamic pressure $p$. The second one has trace $3\zeta\,\nabla\cdot\vb u$. The two coincide only if $\zeta\,\nabla\cdot\vb u=0$.</p></div>
+<p>In three dimensions a fourth-order tensor has $3^4=81$ components. The symmetry of both stress and strain rate reduces the independent ones to $6\times6=36$. In an <b>isotropic</b> medium rotational invariance leaves only <b>two</b> scalar coefficients (box below):</p>
+$$@Isotropic constitutive tensor@ C_{ijkl}=\lambda\,\delta_{ij}\delta_{kl}+\mu\,(\delta_{ik}\delta_{jl}+\delta_{il}\delta_{jk}).\tag{1.54}$$
+<p>The coefficients do not depend on the rate of strain, but may depend on temperature, pressure or density. (In elasticity, $\lambda$ and $\mu$ are the <b>Lamé parameters</b>.)</p>
+<p>(Isotropic) <b>Newtonian fluids</b> are those for which</p>
+<details class="deriv" open><summary>Step by step: from (1.54) to the stress</summary>
+<p>Contract with $\epsilon_{kl}$:</p>
+$$C_{ijkl}\epsilon_{kl}=\lambda\,\delta_{ij}\,\epsilon_{kk}+\mu(\epsilon_{ij}+\epsilon_{ji})=\lambda\,\epsilon_{kk}\delta_{ij}+2\mu\,\epsilon_{ij}.$$
+<p>Note $\lambda\epsilon_{kk}\delta_{ij}=3\lambda\,\epsilon^{\rm v}_{ij}$. Now split $\epsilon_{ij}=\epsilon^{\rm s}_{ij}+\tfrac13\epsilon_{kk}\delta_{ij}$ and collect the isotropic terms: $(\lambda+\tfrac23\mu)\,\epsilon_{kk}\delta_{ij}$.</p></details>
+$$@★ Newtonian stress@ \sigma_{ij}=-p\,\delta_{ij}+3\lambda\,\epsilon^{\rm v}_{ij}+2\mu\,\epsilon_{ij}=(-p+\zeta\,\pd_ku_k)\,\delta_{ij}+2\mu\,\epsilon^{\rm s}_{ij},\tag{1.55}$$
+<p>where $\zeta=\lambda+\tfrac23\mu$ is the <mark>volume (bulk) viscosity</mark>, $\mu$ is the <mark>shear viscosity</mark> and $\lambda$ is sometimes called the <b>second viscosity</b>. This is the simplest model of a viscous fluid.</p>
+<fig name="couette">Added illustration: between a fixed and a sliding plate the shear stress is $\tau=\mu\,U/h$.</fig>
+
+<h3 id="n1-3-1a">Representation theorem for isotropic tensor functions</h3>
+<details class="deriv"><summary>The argument behind (1.54)</summary>
+<p><b>Isotropy</b> means the law has the same form in every rotated frame. For a rotation $R\in SO(3)$ the tensors become $\epsilon'_{kl}=R_{km}R_{ln}\epsilon_{mn}$ and $\sigma'_{ij}=R_{ip}R_{jq}\sigma_{pq}$. Keeping $\tau_{ij}=C_{ijkl}\epsilon_{kl}$ unchanged in form requires</p>
+$$C_{ijkl}=R_{ip}R_{jq}R_{kr}R_{ls}\,C_{pqrs}\qquad\forall R\in SO(3),$$
+<p>the definition of an <b>isotropic fourth-order tensor</b>. The representation theorem states that any rotation-invariant tensor is a linear combination of products of the metric $g_{ij}$ and, if parity invariance is not required, the Levi-Civita tensor. For parity-invariant media only metric terms occur: the three pairings $g_{ij}g_{kl}$, $g_{ik}g_{jl}$, $g_{il}g_{jk}$. In Cartesian coordinates $g_{ij}=\delta_{ij}$:</p>
+$$C_{ijkl}=\lambda\,\delta_{ij}\delta_{kl}+\mu_1\delta_{ik}\delta_{jl}+\mu_2\delta_{il}\delta_{jk}.$$
+<p>Because $\epsilon_{kl}$ is symmetric, $\delta_{ik}\delta_{jl}\epsilon_{kl}=\delta_{il}\delta_{jk}\epsilon_{kl}$, so only $\mu_1+\mu_2$ matters. By convention $\mu_1=\mu_2=\mu$.</p></details>
+<nota>
+$C_{ijkl}$ :: constitutive (viscosity) tensor (Pa s) :: general linear material law
+$\sigma^{(0)}_{ij}$ :: stress without strain rate :: the hydrostatic part
+$p$ :: thermodynamic pressure (Pa) :: given by the equation of state
+$\lambda$ :: second viscosity (Pa s) :: one of the two isotropic constants
+$\mu$ :: shear (dynamic) viscosity (Pa s) :: resistance to change of shape
+$\zeta=\lambda+\tfrac23\mu$ :: volume or bulk viscosity (Pa s) :: resistance to change of volume
+$SO(3)$ :: group of rotations in three dimensions :: defines isotropy
+</nota>
+
+<h3 id="n1-3-2">1.3.2 Force per unit volume in a Newtonian fluid</h3>
+<p>Combining $\vb f=\nabla\cdot\boldsymbol\sigma$ with (1.55) (a tilde marks this special case):</p>
+$$\tilde f_j=-\pd_jp+\pd_j(\zeta\,\pd_ku_k)+\pd_i\Big[\mu\Big(\pd_ju_i+\pd_iu_j-\tfrac23\pd_ku_k\,\delta_{ij}\Big)\Big]=-\pd_jp+\pd_j(\zeta\,\pd_ku_k)+\pd_i\Big[2\mu\Big(\pd_{(j}u_{i)}-\tfrac13\pd_ku_k\,\delta_{ij}\Big)\Big],\tag{1.56}$$
+<p>where parentheses on indices mean symmetrisation, $\pd_{(j}u_{i)}=\tfrac12(\pd_ju_i+\pd_iu_j)$. In vector notation, using $\nabla\cdot(\psi\,\vb I)=\nabla\psi$,</p>
+$$\tilde{\vb f}=-\nabla p+\nabla\big[\zeta(\nabla\cdot\vb u)\big]+\nabla\cdot\big\{\mu\big[\nabla\vb u+(\nabla\vb u)^{\sf T}\big]\big\}-\tfrac23\nabla\big[\mu(\nabla\cdot\vb u)\big].\tag{1.57}$$
+<p>In general the viscosities depend on the local thermodynamic state (for instance temperature), which varies in space, so they <b>cannot be taken out of the derivatives</b>.</p>
+<p>When that dependence is weak, treating them as constant (an approximation) gives</p>
+$$@★ Newtonian force, constant viscosities@ \tilde{\vb f}=-\nabla p+\Big(\zeta+\frac\mu3\Big)\nabla(\nabla\cdot\vb u)+\mu\,\nabla^2\vb u.\tag{1.59}$$
+<details class="deriv" open><summary>Step by step (the notes set this as an exercise)</summary>
+<p>With constant $\mu$ and $\zeta$, (1.56) is</p>
+$$\tilde f_j=-\pd_jp+\zeta\,\pd_j(\pd_ku_k)+\mu\Big[\pd_j(\pd_iu_i)+\pd_i\pd_iu_j-\tfrac23\pd_j(\pd_ku_k)\Big].$$
+<p>In the first bracket term the order of derivatives was swapped, $\pd_i\pd_ju_i=\pd_j\pd_iu_i$. All three "divergence" terms are now $\pd_j(\nabla\cdot\vb u)$ with coefficient $\zeta+\mu-\tfrac23\mu=\zeta+\mu/3$, and $\pd_i\pd_iu_j=\nabla^2u_j$.</p></details>
+
+<h3 id="n1-3-3">1.3.3 The Navier–Stokes equation ★</h3>
+<p>For an isotropic Newtonian fluid the Cauchy momentum equation becomes</p>
+$$@★ Navier–Stokes (conservative)@ \frac{\pd(\rho\vb u)}{\pd t}+\nabla\cdot(\rho\,\vb u\otimes\vb u)=\rho\,\vb g+\tilde{\vb f}.\tag{1.58}$$
+<p>It was first derived by Navier (using faulty logic) and re-obtained more rigorously by Stokes in 1845.</p>
+<div class="box check"><p class="bt">Check this in the notes (§1.3.3, the date)</p><p>The notes give 1831 for Navier's derivation. His memoir is usually dated 1822 (read to the French Academy) and printed in 1827.</p></div>
+<p>Using continuity to remove density derivatives, with constant viscosities,</p>
+$$@★ Navier–Stokes (non-conservative)@ \frac{\pd\vb u}{\pd t}+\vb u\cdot\nabla\vb u=\vb g-\frac{\nabla p}{\rho}+\Big(\nu^{\rm v}+\frac\nu3\Big)\nabla(\nabla\cdot\vb u)+\nu\,\nabla^2\vb u,\tag{1.60}$$
+<p>with the <b>kinematic</b> shear and volume viscosities $\nu=\mu/\rho$ and $\nu^{\rm v}=\zeta/\rho$ (units m² s⁻¹: they are diffusivities of momentum).</p>
+<fig name="nsterms">Anatomy of the Navier–Stokes equation: each term and its physical role.</fig>
+
+<h3 id="n1-3-4">1.3.4 Shear viscosity ★</h3>
+<p><i>Viscosity</i> comes from the late Latin <i>viscosus</i>, sticky, after the birdlime made from mistletoe (<i>Viscum album</i>). In simple terms, <mark>viscosity is a measure of a fluid's resistance to deformation and flow</mark>. It is the internal friction of a moving fluid and comes from microscopic intermolecular interactions.</p>
+<p>The lower the viscosity, the more easily a fluid flows. Two simple experiments: drop a stone into water and into honey and compare; or time how long a cup with a hole in the bottom takes to drain when filled with each. A version of the second experiment, the <b>Pitch Drop Experiment</b> at the University of Queensland, has run since 1927 (nine drops in 91 years at the time of the notes); it shows pitch to be about $2.3\times10^{11}$ times more viscous than water.</p>
+<p>The shear viscosity can be measured from the drag on a solid moving relative to the fluid. Water is, to very good approximation, a low-viscosity Newtonian fluid; motor oil and honey are high-viscosity Newtonian fluids.</p>
+<p>Units: <b>Pa s</b> (SI) and the <b>poise</b> (cgs; $1\,{\rm P}=1\,{\rm g\,cm^{-1}s^{-1}}=0.1\,{\rm Pa\,s}$), named after Poiseuille (1797–1869), a physiologist who studied blood circulation.</p>
+<table class="plain"><thead><tr><th>Fluid</th><th>$\mu$ as stated in the notes</th></tr></thead><tbody>
+<tr><td>Water</td><td>about $0.9\,{\rm mPa\,s}$</td></tr>
+<tr><td>Milk</td><td>about $2.4$ × water</td></tr>
+<tr><td>Honey</td><td>about $10^4$ × water</td></tr>
+<tr><td>Air</td><td>about $18.5\,\mu{\rm Pa\,s}$</td></tr></tbody></table>
+<div class="box check"><p class="bt">Check this in the notes (§1.3.4, viscosity values)</p><p>The notes quote $0.9$ mPa s for water and $18.5\,\mu$Pa s for air at $20\,{}^\circ$C. Standard tables give about $1.00$ mPa s and $18.2\,\mu$Pa s at $20\,{}^\circ$C; the quoted numbers correspond to about $25\,{}^\circ$C.</p></div>
+<div class="box check"><p class="bt">Check this in the notes (footnote on Poiseuille)</p><p>Poiseuille is described as the first to measure blood pressure. Stephen Hales had done so in horses about a century earlier; Poiseuille introduced the mercury manometer for the purpose.</p></div>
+<p>In most <b>liquids</b> viscosity <b>decreases</b> with temperature; in <b>gases</b> it <b>increases</b>. Warming honey in a microwave shows the first effect.</p>
+
+<h3 id="n1-3-5">1.3.5 Non-Newtonian fluids ★</h3>
+<p>Many natural fluids obey Newton's law of viscosity extremely well, but not all. <mark>Non-Newtonian fluids</mark> are classified by the shape of their stress versus strain-rate curve. The <b>apparent viscosity</b> is described in the notes as the local slope of that curve.</p>
+<fig name="rheology">Redrawn from the idea of Figure 1.2: shear stress against shear rate $\dot\gamma$ for the main classes.</fig>
+<div class="box margin"><p class="bt">Handwritten note (p. 21)</p><p>Viscosity: slope of the stress–strain(-rate) curve.</p></div>
+<div class="box tip"><p class="bt">Added: two meanings of "apparent viscosity"</p><p>Rheologists usually define it as the ratio $\tau/\dot\gamma$, and call the slope $\d\tau/\d\dot\gamma$ the differential viscosity. For a Newtonian fluid both equal $\mu$. For shear-thickening and shear-thinning fluids both rise or fall together.</p></div>
+<table class="plain"><thead><tr><th>Class</th><th>Behaviour</th><th>Examples</th></tr></thead><tbody>
+<tr><td><b>Dilatant</b> (shear-thickening)</td><td><mark>apparent viscosity increases with shear rate</mark></td><td>oobleck: corn starch in water</td></tr>
+<tr><td><b>Pseudo-plastic</b> (shear-thinning)</td><td><mark>apparent viscosity decreases with shear rate</mark></td><td>ketchup, blood, paint</td></tr>
+<tr><td><b>Bingham plastic</b></td><td><mark>rigid below the yield stress</mark>, linear above, with an offset</td><td>toothpaste, mayonnaise, chocolate</td></tr>
+<tr><td><b>Other yield-stress fluids</b></td><td>shear-thinning above the yield stress</td><td>cement paste, drilling mud; ketchup and blood (weak yield stress)</td></tr>
+<tr><td><b>Thixotropic</b></td><td><mark>viscosity falls with duration of shear</mark></td><td>some clays, inks, honeys, yoghurt, xanthan gum, biological fluids</td></tr>
+<tr><td><b>Rheopectic</b> (rare)</td><td><mark>viscosity rises with duration of shear</mark></td><td>gypsum paste, some printer inks and footwear materials</td></tr></tbody></table>
+<p><b>Yield-stress fluids</b> <mark>behave as solids under stresses below a finite threshold</mark> (the yield stress) and flow once it is exceeded. Below it no steady shear rate can be sustained, so <b>stress</b>, not strain rate, is the natural control variable. At large stresses a Bingham plastic resembles a Newtonian fluid with constant effective viscosity.</p>
+<p>Thixotropy reflects the progressive breakdown of microstructure under sustained shear; in rheopectic fluids structure builds up with time (for example shear-induced crystallisation). The microscopic origin of non-Newtonian behaviour remains challenging and largely unsolved.</p>
+<p class="small">The name <i>oobleck</i> comes from Dr. Seuss's 1949 book <i>Bartholomew and the Oobleck</i>. In daily life (jumping on oobleck) a stress is imposed rather than a rate; because the curve is monotonic, both kinds of forcing raise the apparent viscosity.</p>
+<widget name="rheology">Choose a fluid model and a shear rate and compare stress and apparent viscosity.</widget>
+<fig name="thixo">Added illustration: viscosity against time at constant shear rate.</fig>
+<details class="adv"><summary>Added: one formula for the steady curves</summary>
+<p>The <b>Herschel–Bulkley</b> model is $\tau=\tau_0+K\dot\gamma^{\,n}$ (for $\tau>\tau_0$). $\tau_0=0,n=1$: Newtonian. $\tau_0=0,n<1$: shear-thinning. $\tau_0=0,n>1$: shear-thickening. $\tau_0>0,n=1$: Bingham. $\tau_0>0,n<1$: the yield-stress, shear-thinning case.</p></details>
+
+<h3 id="n1-3-6">1.3.6 Volume viscosity and Stokes' assumption ★</h3>
+<p><mark>The volume viscosity $\zeta$ measures the resistance of a fluid to compression or dilation.</mark> It matters only where the density of a fluid element changes, since it always multiplies $\nabla\cdot\vb u$. Its main effect is to <b>attenuate sound waves</b>, which also provides a way to measure it.</p>
+<p>In 1845 Stokes proposed that the mechanical pressure always equals the thermodynamic one (<b>Stokes' assumption</b>). Since $p_{\rm m}=-\sigma_{ii}/3$,</p>
+$$@Mechanical versus thermodynamic pressure@ p_{\rm m}-p=-\zeta\,\nabla\cdot\vb u.\tag{1.61}$$
+<details class="deriv" open><summary>Step by step</summary>
+<p>Take the trace of (1.55): $\sigma_{ii}=3(-p+\zeta\pd_ku_k)+2\mu\,\epsilon^{\rm s}_{ii}$. The last term vanishes because $\boldsymbol\epsilon^{\rm s}$ is traceless. Divide by $-3$.</p></details>
+<p>So the assumption requires either $\zeta=0$ (i.e. $\lambda=-2\mu/3$, one independent viscosity) or $\nabla\cdot\vb u=0$ everywhere (incompressible flow). In a general flow $\nabla\cdot\vb u\neq0$, so it implies $\zeta=0$.</p>
+<p>This is still widely misunderstood, 180 years later. $\zeta$ vanishes only in specific cases, such as dilute monatomic gases (common in astrophysics). Kinetic theory of inert hard spheres gives $\zeta\simeq0$ in the dilute limit but not at moderate density. Gases of polyatomic molecules (with rotational and vibrational levels) and all liquids violate it: for water $\zeta\simeq3\mu$, for gaseous CO₂ $\zeta\simeq10^3\mu$. <b>The assumption is not correct in general.</b> Stokes himself wrote that he did not regard it as being on as firm a basis as the incompressible equations.</p>
+<p>Volume viscosity is essential for describing compression and expansion, for instance in sound and shock propagation. If $\zeta=0$, volume changes happen without dissipation, which is a highly restrictive situation.</p>
+
+<h3 id="n1-3-7">1.3.7 Equations of state ★★</h3>
+<p><b>Thermodynamic equations of state</b> are algebraic relations between pressure, temperature, internal energy and entropy. They are derived for equilibrium and do not involve the velocity. Fluid dynamics assumes they remain <b>valid locally</b> (local thermodynamic equilibrium) as long as relaxation times are much shorter than the flow time scales. This may fail in very fast or rarefied flows, where vibrational and rotational modes fall out of equilibrium.</p>
+<p>Two are needed in general: the <mark>thermal equation of state $p=p(\rho,T)$</mark> and the <mark>caloric equation of state $e=e(\rho,T)$</mark>. They are not independent: they must be thermodynamically consistent, so arbitrary forms are not admissible.</p>
+<p>For an <b>ideal gas</b> (a common approximation in astrophysics),</p>
+$$@★ Ideal gas, thermal@ p=\frac{\rho}{\mu_mm_{\rm u}}k_{\rm B}T,\tag{1.62}$$
+$$@★ Ideal gas, caloric@ e=\frac{c_VT}{\mu_mm_{\rm u}},\tag{1.63}$$
+<p>with $\mu_m$ the mean molecular weight in units of the atomic mass constant $m_{\rm u}$ (close to the proton mass), $k_{\rm B}$ the Boltzmann constant and $c_V$ the specific heat at constant volume, here <b>per molecule</b>. $c_V=\tfrac32k_{\rm B}$ for a monatomic gas and $\tfrac52k_{\rm B}$ for a diatomic gas, although in general it depends on temperature.</p>
+<div class="box margin"><p class="bt">Handwritten note (pp. 23–24, 34)</p><p>Thermal: $p=\dfrac{\rho k_{\rm B}T}{\mu_mm_{\rm u}}$. Caloric (internal energy): $e=\dfrac{c_VT}{\mu_mm_{\rm u}}$. Monatomic $\tfrac32k_{\rm B}$, diatomic $\tfrac52k_{\rm B}$.</p></div>
+<h3 id="n1-3-7a">Entropy form and the second law</h3>
+<p>Instead of $e(\rho,T)$ one may give the specific entropy $s(\rho,T)$. The two are linked by the local <b>Gibbs relation</b></p>
+$$@Gibbs relation@ T\,\d s=\d e+p\,\d\Big(\frac1\rho\Big).\tag{1.64}$$
+<p>The energy form is natural for the energy equation; entropy is preferred for irreversibility, shocks and dissipation. In entropy form (1.49) is replaced by</p>
+$$@★ Entropy balance@ \frac{\pd(\rho s)}{\pd t}+\nabla\cdot\Big(\rho s\,\vb u+\frac{\vb q}{T}\Big)=\frac1T\,\boldsymbol\tau:\nabla\vb u+\vb q\cdot\nabla\Big(\frac1T\Big),\tag{1.65}$$
+<p>where $\boldsymbol\tau:\nabla\vb u=\tau_{ij}\pd_iu_j$ (double contraction). The right side is the local <b>entropy production</b>, non-negative for any admissible constitutive law (second law). Since $\boldsymbol\tau$ is symmetric, only the symmetric part of $\nabla\vb u$ dissipates: rigid rotation costs nothing.</p>
+<details class="deriv"><summary>Added: why $\mu$, $\zeta$ and $k$ cannot be negative</summary>
+<p>With Newton's and Fourier's laws the production is</p>
+$$\frac{\zeta(\nabla\cdot\vb u)^2+2\mu\,\epsilon^{\rm s}_{ij}\epsilon^{\rm s}_{ij}}{T}+\frac{k\,|\nabla T|^2}{T^2}.$$
+<p>It is a sum of squares, non-negative for every flow only if $\zeta\ge0$, $\mu\ge0$, $k\ge0$.</p></details>
+<nota>
+$T$ :: temperature (K) :: state variable
+$\mu_m$ :: mean molecular weight (dimensionless) :: 28.97 for dry air
+$m_{\rm u}$ :: atomic mass constant, $1.66\times10^{-27}$ kg :: sets the molecular mass $\mu_mm_{\rm u}$
+$k_{\rm B}$ :: Boltzmann constant, $1.38\times10^{-23}$ J K⁻¹ :: converts temperature to energy
+$c_V$ :: heat capacity at constant volume per molecule (J K⁻¹) :: counts degrees of freedom
+$s$ (in 1.64) :: specific entropy (J kg⁻¹ K⁻¹) :: not the traction vector $\vb s$
+$\boldsymbol\tau:\nabla\vb u$ :: double contraction $\tau_{ij}\pd_iu_j$ :: rate of viscous heating per volume
+</nota>
+
+<h3 id="n1-3-8">1.3.8 Fourier's law ★</h3>
+<p>The classical relation for the <mark>heat-flux vector is Fourier's law</mark>, for homogeneous and isotropic continua:</p>
+$$@★ Fourier's law@ \vb q=-k\,\nabla T,\tag{1.66}$$
+<p>with $k\ge0$ the <b>thermal conductivity</b>. It is empirical, published by Fourier in 1822 after fifteen years of study: heat flows down the temperature gradient, in proportion to it. (Anisotropic media: $q_i=-k_{ij}\pd_jT$ with conditions on $k_{ij}$.)</p>
+<div class="box margin"><p class="bt">Handwritten note (p. 24)</p><p>$\vb q$: heat-flux vector, heat energy transferred per area per time. Compare: power loss $=\dfrac{kA\,\Delta T}{d}$ (the same law across a slab of area $A$ and thickness $d$).</p></div>
+<h4>The heat equation</h4>
+<details class="deriv" open><summary>Step by step</summary>
+<p>Isotropic medium at rest ($\vb u=0$, so $\xi=e$), constant density, and $e=\beta T$ with constant $\beta$ (for an ideal gas, $\beta=c_V/(\mu_mm_{\rm u})$, the specific heat per unit mass). The energy equation reduces to</p>
+$$\rho\beta\frac{\pd T}{\pd t}=-\nabla\cdot\vb q.\tag{1.67}$$
+<p>Insert Fourier's law (constant $k$):</p></details>
+$$@★ Heat equation@ \frac{\pd T}{\pd t}=\alpha\,\nabla^2T,\qquad\alpha=\frac{k}{\rho\beta}\tag{1.68}$$
+<p>($\alpha$ is the <b>thermal diffusivity</b>). Fourier invented his series while solving it. It is a <b>parabolic</b> PDE, like the diffusion equation.</p>
+<p>In one dimension, deposit a localised perturbation at $t=0$ in a uniform medium,</p>
+$$\Delta T(x,0)=\Delta T_0\,\delta_{\rm D}(x),\tag{1.69}$$
+<p>with $\delta_{\rm D}$ the Dirac delta. The solution is</p>
+$$@Spreading Gaussian@ \Delta T(x,t)=\frac{\Delta T_0}{\sqrt{4\pi\alpha t}}\exp\Big(-\frac{x^2}{4\alpha t}\Big).\tag{1.70}$$
+<p>The Gaussian broadens and lowers while its integral is conserved (so $\Delta T_0$ carries units of K·m). Two consequences: (i) the width grows as $D\propto\sqrt{\alpha t}$; (ii) the temperature changes <b>everywhere instantaneously</b>.</p>
+<p>Special relativity shows (ii) to be unphysical, since it implies signals faster than light. Even so, Fourier's law agrees remarkably well with experiment unless gradients and fluxes are extreme, and remains the standard in engineering.</p>
+<widget name="heat">Compare the spreading Gaussian of Fourier conduction with the finite-speed front of the Cattaneo law.</widget>
+
+<h3 id="n1-3-8a">The Cattaneo law and second sound</h3>
+<p>The problem is that the flux responds <b>instantly</b> to the gradient. One of the earliest and simplest remedies is the <b>Cattaneo</b> law (1948; also Vernotte 1958), based on Maxwell's idea of relaxation:</p>
+$$@Cattaneo law@ \tau\frac{\pd\vb q}{\pd t}+\vb q=-k\,\nabla T,\tag{1.71}$$
+<p>where $\tau$ is the <b>relaxation time</b> needed to establish a flux after a gradient is imposed. Repeating the steps above gives the <b>hyperbolic heat-conduction equation</b>:</p>
+<details class="deriv" open><summary>Step by step</summary>
+<p>Take the divergence of (1.71) and substitute $\nabla\cdot\vb q=-\rho\beta\,\pd_tT$ from (1.67): $-\tau\rho\beta\,\pd_t^2T-\rho\beta\,\pd_tT=-k\nabla^2T$. Divide by $-k$.</p></details>
+$$@Hyperbolic heat equation@ \frac{1}{C^2}\frac{\pd^2T}{\pd t^2}+\frac1\alpha\frac{\pd T}{\pd t}=\nabla^2T,\qquad C=\sqrt{\alpha/\tau}.\tag{1.72}$$
+<p>It combines diffusion with <mark>wave-like heat transport</mark>. <mark>When wave propagation dominates, thermal energy travels at the finite speed $C$</mark>, the <mark>second sound speed</mark>, and distances grow as $D\propto t$.</p>
+<p>Second sound is exotic: seen in a few very pure crystals at cryogenic temperatures and in superfluid helium below the lambda point. In 2019 it was observed directly in graphite between 85 and 125 K (Huberman et al., <i>Science</i> 364, 375).</p>
+
+<h3 id="n1-3-8b">How reliable are constitutive laws?</h3>
+<p>Constitutive equations are in general <b>not</b> derived from first principles. They are phenomenological, rely on assumptions such as rapid microscopic equilibration (so that fluxes are local functions of gradients) and must be adapted to the material.</p>
+<p>A notable exception is a <b>dilute neutral gas</b>: kinetic theory derives Newtonian viscosity and Fourier's law systematically from the Boltzmann equation. The transport coefficients are then independent of density and scale roughly as $T^{1/2}$, agreeing with experiment at the few-percent level, even for dry air. (For fully ionised dilute plasmas such estimates are only good to a factor of a few.) The agreement worsens for dense and polyatomic gases and fails for liquids, where transport is governed by collective, correlated motion. There the laws remain phenomenological, though constrained by symmetry, conservation and the second law, and often guided by numerical simulation.</p>
+<fig name="hierarchy">How much of the material law follows from first principles depends on the kind of matter.</fig>
+<nota>
+$k$ :: thermal conductivity (W m⁻¹ K⁻¹) :: how readily heat diffuses
+$\beta$ :: specific heat per unit mass, $e=\beta T$ (J kg⁻¹ K⁻¹) :: links energy to temperature
+$\alpha=k/(\rho\beta)$ :: thermal diffusivity (m² s⁻¹) :: sets the spreading rate
+$\delta_{\rm D}$ :: Dirac delta :: an idealised point deposit
+$\tau$ (in 1.71) :: heat-flux relaxation time (s) :: not the stress $\boldsymbol\tau$
+$C=\sqrt{\alpha/\tau}$ :: second-sound speed (m s⁻¹) :: finite signal speed
+</nota>
+
+<h2 id="s3-sum">Part 3 summary and self-test</h2>
+<div class="box key"><p class="bt">Key takeaways</p><ul>
+<li>14 unknowns, 5 conservation laws: material laws close the gap.</li>
+<li>Newtonian: $\sigma_{ij}=(-p+\zeta\nabla\cdot\vb u)\delta_{ij}+2\mu\,\epsilon^{\rm s}_{ij}$.</li>
+<li>Navier–Stokes is Cauchy's equation with that stress.</li>
+<li>Non-Newtonian classes: shear-thickening, shear-thinning, yield stress, thixotropic, rheopectic.</li>
+<li>$p_{\rm m}-p=-\zeta\nabla\cdot\vb u$; Stokes' assumption is not general.</li>
+<li>Ideal gas: $p=\rho k_{\rm B}T/(\mu_mm_{\rm u})$.</li>
+<li>Fourier: $\vb q=-k\nabla T$, giving $\pd_tT=\alpha\nabla^2T$.</li></ul></div>
+<quiz>
+? How many independent viscosity coefficients does an isotropic Newtonian fluid have?
++ 2
+- 1
+- 36
+- 81
+> Shear $\mu$ and bulk $\zeta$ (equivalently $\mu$ and $\lambda$).
+? A fluid whose apparent viscosity falls as the shear rate rises is
++ pseudo-plastic
+- dilatant
+- rheopectic
+- Newtonian
+> Shear-thinning, like ketchup, blood or paint.
+? Thixotropy concerns the dependence of viscosity on
++ the duration of shearing
+- the pressure only
+- the density only
+- the direction of gravity
+> Viscosity decreases the longer the fluid is sheared.
+? Stokes' assumption, for a compressible flow, amounts to
++ $\zeta=0$
+- $\mu=0$
+- $p=0$
+- $k=0$
+> $p_{\rm m}-p=-\zeta\nabla\cdot\vb u$ must vanish.
+? As temperature rises, the viscosity of a typical gas
++ increases
+- decreases
+- stays exactly constant
+- becomes negative
+> Faster molecules carry momentum across layers more efficiently.
+? In $\pd_tT=\alpha\nabla^2T$ a hot spot spreads over a distance proportional to
++ $\sqrt{\alpha t}$
+- $\alpha t$
+- $t^2$
+- $1/\sqrt t$
+> Diffusive scaling.
+? The Cattaneo law was introduced to
++ give heat a finite propagation speed
+- make the stress tensor symmetric
+- conserve mass
+- remove viscosity
+> It adds a relaxation time to Fourier's law.
+? Which units belong to kinematic viscosity $\nu$?
++ m² s⁻¹
+- Pa s
+- m s⁻¹
+- kg m⁻³
+> $\nu=\mu/\rho$ is a diffusivity of momentum.
+</quiz>
+<cards>
+Newtonian stress || $\sigma_{ij}=-p\delta_{ij}+\zeta(\pd_ku_k)\delta_{ij}+2\mu\,\epsilon^{\rm s}_{ij}$
+Bulk viscosity || $\zeta=\lambda+\tfrac23\mu$
+Navier–Stokes, constant viscosity || $D\vb u/Dt=\vb g-\nabla p/\rho+(\nu^{\rm v}+\nu/3)\nabla(\nabla\cdot\vb u)+\nu\nabla^2\vb u$
+Yield-stress fluid || Behaves as a solid below a threshold stress and flows above it
+Dilatant fluid || Shear-thickening, e.g. oobleck
+Rheopectic fluid || Viscosity increases with the duration of shear
+Mechanical minus thermodynamic pressure || $p_{\rm m}-p=-\zeta\,\nabla\cdot\vb u$
+Gibbs relation || $T\,\d s=\d e+p\,\d(1/\rho)$
+Ideal-gas law (fluid form) || $p=\rho k_{\rm B}T/(\mu_mm_{\rm u})$
+Fourier's law || $\vb q=-k\nabla T$
+Second sound speed || $C=\sqrt{\alpha/\tau}$
+</cards>

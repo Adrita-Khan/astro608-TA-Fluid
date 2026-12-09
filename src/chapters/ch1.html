@@ -1,0 +1,280 @@
+<chapter title="Continuum and kinematics" pages="1–7">
+<div class="box roadmap"><p class="bt">What this part does</p>
+<p>Before any force or law is introduced, a language is needed: what a "continuous fluid" means, how vectors and tensors are written, how a moving fluid can be described, and how a small blob of it translates, deforms and spins. This is <b>kinematics</b>: the geometry of motion, with no mention of causes.</p>
+<ol class="flow"><li>Fluid as a continuum</li><li>Index notation</li><li>Eulerian or Lagrangian view</li><li>Material derivative $D/Dt$</li><li>Strain plus rotation</li></ol></div>
+
+<h2 id="s1-map">Part 1 mind map</h2>
+<p>The whole part on one page. Selecting an entry opens the place where it is explained. <b>Recall mode</b> hides the details so that each branch can be self-tested.</p>
+<mindmap>
+= Continuum and kinematics :: A fluid is described by smooth fields, and every local motion splits into shift, stretch and spin
+# Continuum idea @@ n1-1
+- Fields of $\vb x$ and $t$ @@ n1-1
+- Mean free path $\ell\sim68$ nm in air @@ n1-1
+- Breaks down at small scales @@ n1-1
+# Notation @@ n1-1-1
+- Summation over repeated indices @@ n1-1-1
+- $\delta_{ij}$ and $\epsilon_{ijk}$ @@ n1-1-1
+- $\pd_i$, $\pd_t$, $\nabla$ @@ n1-1-1
+# Two descriptions @@ n1-1-2
+- Eulerian: fixed place, $\rho(\vb x,t)$ @@ n1-1-2
+- Lagrangian: follow the parcel, $\vb x(\vb x_{\rm in},t)$ @@ n1-1-3
+# Material derivative @@ n1-1-4
+- $Df/Dt=\pd_tf+(\vb u\cdot\nabla)f$ @@ n1-1-4
+- Local plus advective change @@ n1-1-4
+# Velocity gradient @@ n1-1-5
+- Symmetric $\epsilon_{ij}$: rate of strain @@ n1-1-5
+- Antisymmetric $\omega_{ij}$: rotation @@ n1-1-5b
+- Volumetric and deviatoric parts @@ n1-1-5
+# Volume change @@ n1-1-5a
+- $\dfrac{1}{\d V}\dfrac{D(\d V)}{Dt}=\nabla\cdot\vb u$ @@ n1-1-5a
+- $\nabla\cdot\vb u=0$: incompressible @@ n1-1-5a
+- Cauchy–Helmholtz theorem @@ n1-1-5b
+* A field description trades countless molecules for a handful of smooth functions.
+* Physics follows fluid parcels, while measurements are usually made at fixed places. $D/Dt$ links the two.
+* Any small motion is translation, plus stretching along principal axes, plus rigid rotation.
+</mindmap>
+<flow title="How the argument runs">
+a: Molecules are too many to track @@ n1-1
+b*: Continuum: smooth fields @@ n1-1
+c: Eulerian fields at fixed points @@ n1-1-2
+d: Lagrangian parcels @@ n1-1-3
+e*: Material derivative connects them @@ n1-1-4
+f: Taylor-expand the velocity near a point @@ n1-1-5
+g*: Translation, strain, rotation @@ n1-1-5b
+a > b
+b > c
+b > d
+c > e
+d > e
+e > f
+f > g
+</flow>
+
+<h2 id="n1-1">1.1 Continuum mechanics</h2>
+<p>Classical mechanics deals mostly with a <b>finite</b> number of point masses, such as cannonballs or planets. Their motion obeys a finite number of <b>ordinary differential equations</b> (ODEs: one independent variable, time).</p>
+<p>A gas or a liquid is different. To a first approximation its large-scale structure is a <b>continuous medium</b>. Continuum mechanics, traditionally attributed to Euler (1707–1783), treats systems with infinitely many degrees of freedom: every relevant property is a function of position $\vb x$ and time $t$. Variations are generally continuous, although surfaces of discontinuity such as shock waves are allowed. The governing laws are then a finite number of <b>partial differential equations</b> (PDEs: several independent variables).</p>
+<fig name="continuum">Added illustration: averaging over a box that holds many molecules, yet is tiny compared with the flow, gives a smooth density.</fig>
+<p>Tracking every molecule is hopeless: one cubic metre of gas at $0\,{}^\circ{\rm C}$ and atmospheric pressure holds about $2.68\times10^{25}$ molecules. To picture that number: all hairs on all human heads amount to about $10^{15}$, ten billion times fewer, and all cells in all human bodies to about $2.9\times10^{23}$, still about a hundred times fewer.</p>
+<p>Passing from the microscopic to the macroscopic description is the subject of <b>kinetic theory</b>, which this course does not cover. What matters here is that the continuum description <b>fails at sufficiently short lengths and times</b>. In a dilute gas the relevant length is the <b>mean free path</b> $\ell$, the average distance travelled between two collisions, and the relevant time $t_{\rm c}$ is the time between collisions. For air at ordinary conditions $\ell\sim68\,{\rm nm}$ and $t_{\rm c}\sim0.14\,{\rm ns}$, for a typical molecular speed of about $500\,{\rm m\,s^{-1}}$.</p>
+<div class="box tip"><p class="bt">Added: the Knudsen number</p><p>The usual test is $\mathrm{Kn}=\ell/L$, where $L$ is the size over which the flow varies. The continuum equations are trustworthy when $\mathrm{Kn}\ll1$. In a $1\,{\rm m}$ air duct $\mathrm{Kn}\approx7\times10^{-8}$. In a $100\,{\rm nm}$ channel $\mathrm{Kn}\approx0.7$ and the continuum picture fails.</p></div>
+<nota>
+$\vb x$ :: position in space (m) :: the argument of every Eulerian field
+$t$ :: time (s) :: the other argument
+ODE, PDE :: ordinary and partial differential equation :: particles obey ODEs, fields obey PDEs
+$\ell$ :: mean free path (m) :: smallest length for a gas continuum
+$t_{\rm c}$ :: mean time between collisions (s) :: smallest time for a gas continuum
+</nota>
+
+<h3 id="n1-1-1">1.1.1 Notation</h3>
+<p>Unlike the relativistic setting used earlier in the course, the work here is in ordinary <b>three-dimensional Euclidean space</b> with its positive-definite metric. "Scalar", "vector" and "tensor" are defined by how quantities behave under <b>rotations</b> of the spatial axes:</p>
+<table class="plain"><thead><tr><th>Object</th><th>Rule under a rotation $R$</th><th>Examples</th></tr></thead><tbody>
+<tr><td>Scalar (rank 0)</td><td>$s'=s$</td><td>density $\rho$, pressure $p$, temperature $T$</td></tr>
+<tr><td>Vector (rank 1)</td><td>$v'_i=R_{ij}v_j$</td><td>velocity $\vb u$, heat flux $\vb q$</td></tr>
+<tr><td>Tensor (rank 2)</td><td>$A'_{ij}=R_{ip}R_{jq}A_{pq}$</td><td>stress $\boldsymbol\sigma$, rate of strain $\boldsymbol\epsilon$</td></tr></tbody></table>
+<p>This guarantees that the equations do not depend on the arbitrary choice of axes. (Special relativity uses the larger Lorentz group, and general relativity allows arbitrary coordinates.)</p>
+<p><b>Vectors</b> are bold lower-case letters. With a Cartesian orthonormal basis $\{\vb e_1,\vb e_2,\vb e_3\}$,</p>
+$$\vb x=x_1\vb e_1+x_2\vb e_2+x_3\vb e_3.$$
+<p><b>Summation convention</b> (introduced by Einstein in 1916): a repeated index is summed over its three values. The <b>dot (inner, scalar) product</b> is therefore</p>
+$$@Dot product@ \vb x\cdot\vb y=\sum_{i=1}^3x_iy_i\equiv x_iy_i,\qquad x^2=\vb x\cdot\vb x=x_ix_i.$$
+<p>The inner product is a scalar under rotations. The <b>vector product</b> $\vb z=\vb x\times\vb y$ has components</p>
+$$@Cross product@ z_i=\epsilon_{ijk}x_jy_k,$$
+<p>where the <b>Levi-Civita symbol</b> is</p>
+$$@Levi-Civita symbol@ \epsilon_{ijk}=\begin{cases}+1&(i,j,k)=(1,2,3),(2,3,1),(3,1,2)\\-1&(i,j,k)=(3,2,1),(2,1,3),(1,3,2)\\0&\text{otherwise.}\end{cases}\tag{1.1}$$
+<fig name="levicivita">Added mnemonic: following the cycle gives $+1$, going against it gives $-1$, and a repeated index gives $0$.</fig>
+<p><b>Tensors</b> of higher order (multilinear maps between vector spaces) are written in bold, e.g. $\boldsymbol\sigma$, or by components $\sigma_{ij}$: $\boldsymbol\sigma=\sigma_{ij}\,\vb e_i\otimes\vb e_j$. The identity matrix has components $\delta_{ij}$, the <b>Kronecker delta</b> ($1$ if $i=j$, else $0$). The <b>tensor (outer, dyadic) product</b> of $\vb x$ (dimension $m$) and $\vb y$ (dimension $n$) is an $m\times n$ array:</p>
+$$(\vb x\otimes\vb y)_{ij}=x_iy_j.$$
+<p><b>Differential operators.</b> The del or "nabla" operator and the time derivative are written</p>
+$$\nabla_i=\frac{\pd}{\pd x_i}\equiv\pd_i,\qquad\frac{\pd}{\pd t}\equiv\pd_t.$$
+<details class="adv"><summary>Added: the operators and two identities used again and again</summary>
+<table class="plain"><thead><tr><th>Name</th><th>Vector form</th><th>Index form</th></tr></thead><tbody>
+<tr><td>Gradient</td><td>$\nabla f$</td><td>$\pd_if$</td></tr>
+<tr><td>Divergence</td><td>$\nabla\cdot\vb u$</td><td>$\pd_iu_i$</td></tr>
+<tr><td>Curl</td><td>$\nabla\times\vb u$</td><td>$\epsilon_{ijk}\pd_ju_k$</td></tr>
+<tr><td>Laplacian</td><td>$\nabla^2f$</td><td>$\pd_i\pd_if$</td></tr></tbody></table>
+<p>Contracting with the delta renames an index, $\delta_{ij}a_j=a_i$, and $\delta_{ii}=3$. Two Levi-Civita symbols reduce to deltas:</p>
+$$@Epsilon–delta identity@ \epsilon_{kij}\,\epsilon_{klm}=\delta_{il}\delta_{jm}-\delta_{im}\delta_{jl}.$$
+</details>
+<nota>
+$\vb e_i$ :: unit basis vector along axis $i$ :: turns components into vectors
+$x_i$ :: Cartesian component, $i\in\{1,2,3\}$ :: index notation
+$\delta_{ij}$ :: Kronecker delta :: the identity tensor, isotropy
+$\epsilon_{ijk}$ :: Levi-Civita (permutation) symbol :: cross products and curls
+$\otimes$ :: tensor product :: builds rank-2 objects such as the momentum flux $\rho\,\vb u\otimes\vb u$
+$\nabla$, $\pd_i$ :: spatial derivative :: measures variation across the fluid
+$R_{ij}$ :: rotation matrix :: defines what a vector or tensor is
+</nota>
+
+<h3 id="n1-1-2">1.1.2 Eulerian description ★</h3>
+<p>In the <b>Eulerian description</b>, <mark>all variables are taken to be functions of time and local position</mark>. The mass density at position $\vb x$ and time $t$ is written $\rho(\vb x,t)$.</p>
+<p><i>Example.</i> Measuring the temperature of the water flowing past while sitting on the shore of the Rhine is an Eulerian description: the observer is fixed and different water arrives all the time.</p>
+
+<h3 id="n1-1-3">1.1.3 Lagrangian description ★</h3>
+<div class="box margin"><p class="bt">Handwritten note (p. 4)</p><p>Lagrangian description → <b>track the movement.</b></p></div>
+<p>The <b>Lagrangian description</b> is closer to particle mechanics: <mark>each fluid element is labelled and tracked according to its initial position $\vb x_{\rm in}$ and time $t$</mark>. The position of a given element is described by a map $\vb x(\vb x_{\rm in},t)$, and its density is</p>
+$$\rho_{\rm L}(\vb x_{\rm in},t)\equiv\rho\big(\vb x(\vb x_{\rm in},t),t\big).$$
+<p><i>Example.</i> Measuring the water temperature from a boat drifting with the current is, to first approximation, a Lagrangian description.</p>
+<fig name="eulerlagrange">The same river seen two ways: a fixed probe (Eulerian) and a drifting probe (Lagrangian).</fig>
+<table class="plain"><thead><tr><th></th><th>Eulerian</th><th>Lagrangian</th></tr></thead><tbody>
+<tr><th>Independent variables</th><td>$\vb x,t$</td><td>$\vb x_{\rm in},t$</td></tr>
+<tr><th>Observer</th><td>fixed in space</td><td>rides with the parcel</td></tr>
+<tr><th>Velocity</th><td>field $\vb u(\vb x,t)$</td><td>$\pd\vb x(\vb x_{\rm in},t)/\pd t$</td></tr>
+<tr><th>Typical use</th><td>most analytical and grid-based work</td><td>tracers, particle methods</td></tr></tbody></table>
+<nota>
+$\vb x_{\rm in}$ :: initial position of a fluid element :: its permanent label
+$\rho(\vb x,t)$ :: Eulerian mass density (kg m⁻³) :: density found at a place
+$\rho_{\rm L}$ :: Lagrangian density :: density carried by a particular parcel
+</nota>
+
+<h3 id="n1-1-4">1.1.4 The Lagrangian derivative ★</h3>
+<p>Let $f(\vb x,t)$ be a quantity such as density, pressure or temperature in the Eulerian view. The <b>partial derivative</b> $\pd f/\pd t$ is the rate of change at a <b>fixed place</b>. An observer moving with velocity $\vb v=\d\vb x/\d t$ sees something else, because the place changes too.</p>
+<details class="deriv" open><summary>Step by step: the chain rule</summary>
+<p>The observer measures $f[\vb x(t),t]$. Time enters twice: explicitly, and through the position. The chain rule adds one term for each:</p>
+$$@Rate of change seen by a moving observer@ \frac{\d}{\d t}f[\vb x(t),t]=\frac{\pd f}{\pd t}+\frac{\pd f}{\pd x_i}\frac{\d x_i}{\d t}=\frac{\pd f}{\pd t}+(\vb v\cdot\nabla)f.\tag{1.2}$$
+</details>
+<p>So there are two contributions: the <b>explicit time variation</b> at fixed position, and the change due to <b>moving through space</b>. The <b>Lagrangian derivative</b> is the one taken while following a fluid element. It is also called the <b>convective, material, substantial or total derivative</b>. It is obtained from (1.2) by replacing the observer velocity $\vb v$ with the local fluid velocity $\vb u$:</p>
+$$@★ Material derivative@ \frac{Df}{Dt}=\frac{\pd f}{\pd t}+(\vb u\cdot\nabla)f.\tag{1.3}$$
+<p>The operator $\vb u\cdot\nabla$ is the <mark>advection operator</mark>.</p>
+<fig name="materialderiv">A steady temperature field still changes for a parcel that is carried from cold to warm water.</fig>
+<div class="box example"><p class="bt">Added worked example</p><p>Water warms steadily downstream, $T=T_0+gx$ with $g=0.01\,{\rm K\,m^{-1}}$, and flows at $u=2\,{\rm m\,s^{-1}}$. A fixed thermometer reads $\pd_tT=0$. A drifting one reads $DT/Dt=0+u\,g=0.02\,{\rm K\,s^{-1}}$.</p></div>
+<widget name="material">A hot patch is carried by a stream and may also warm everywhere. Compare the readings of a fixed and a drifting thermometer.</widget>
+<div class="box margin"><p class="bt">Handwritten note (p. 4, written out three times)</p><p>$\dfrac{Df}{Dt}=\dfrac{\pd f}{\pd t}+(\vb u\cdot\nabla)f$, labelled "Lagrangian". Worth knowing by heart.</p></div>
+<nota>
+$Df/Dt$ :: material (Lagrangian) derivative :: rate of change following the fluid
+$\vb u$ :: fluid velocity field (m s⁻¹) :: the central unknown of fluid dynamics
+$\vb v$ :: velocity of an arbitrary observer or boundary :: equals $\vb u$ only when moving with the fluid
+$\vb u\cdot\nabla$ :: advection operator $u_i\pd_i$ :: the source of the non-linearity when applied to $\vb u$ itself
+</nota>
+
+<h3 id="n1-1-5">1.1.5 Kinematics of deformation: rate of strain and vorticity ★</h3>
+<p>Because the velocity field is continuous, near any point it can be Taylor-expanded:</p>
+$$u_i(x_j+\d x_j)\simeq u_i(x_j)+\frac{\pd u_i}{\pd x_j}\d x_j+\mathcal O(\d x_j^2).\tag{1.4}$$
+<p>The <mark>velocity gradient tensor $\nabla\vb u$</mark>, with components $\pd u_i/\pd x_j$, splits uniquely into a symmetric and an antisymmetric part:</p>
+$$@★ Rate-of-strain tensor@ \epsilon_{ij}=\frac12\Big(\frac{\pd u_i}{\pd x_j}+\frac{\pd u_j}{\pd x_i}\Big),\tag{1.5}$$
+$$@Rotation tensor@ \omega_{ij}=\frac12\Big(\frac{\pd u_i}{\pd x_j}-\frac{\pd u_j}{\pd x_i}\Big).\tag{1.6}$$
+<p>Adding them gives back $\pd_ju_i=\epsilon_{ij}+\omega_{ij}$. The symmetric tensor $\boldsymbol\epsilon$ is the <b>infinitesimal rate-of-strain tensor</b> ★. It describes the <mark>rate of stretching (relative elongation) of the fluid along its principal axes</mark>. Being symmetric, it can always be diagonalised by rotating the axes.</p>
+<p>It splits further into a <b>spherical (volumetric) part</b>,</p>
+$$@Volumetric part@ \epsilon^{\rm v}_{ij}=\frac{\epsilon_{11}+\epsilon_{22}+\epsilon_{33}}{3}\delta_{ij}=\frac{\epsilon_{kk}}{3}\delta_{ij}=\frac{\nabla\cdot\vb u}{3}\delta_{ij},\tag{1.7}$$
+<p>which describes <mark>pure volumetric deformation: compression or dilation with no change of shape</mark>, and a traceless <b>deviatoric part</b>,</p>
+$$@Deviatoric (shear) part@ \epsilon^{\rm s}_{ij}=\epsilon_{ij}-\epsilon^{\rm v}_{ij},\tag{1.8}$$
+<p>which describes <mark>pure shape distortion at constant volume</mark>. The <mark>trace of the strain tensor (the dilation rate)</mark> equals the divergence of the velocity, $\epsilon_{ii}=\nabla\cdot\vb u$.</p>
+<fig name="strainsplit">The four elementary motions of a small square: translation, dilation, shear strain and rotation.</fig>
+<div class="box margin"><p class="bt">Handwritten summary (p. 7)</p><p>Volume change (dilation): $\tfrac13(\nabla\cdot\vb v)\delta_{ij}$. Shear (traceless part): $D_{ij}-\tfrac13(\nabla\cdot\vb v)\delta_{ij}$.<br>$\dfrac{\pd v_i}{\pd x_j}=$ symmetric (deformation) $+$ antisymmetric (rotation).<br>Dilation rate $\nabla\cdot\vb v=\pd_xv_x+\pd_yv_y+\pd_zv_z$. $\nabla\cdot\vb v=0$: incompressible, no volume change. $\nabla\cdot\vb v>0$: the fluid element is expanding.</p><p>(Here $D_{ij}$ is the strain-rate tensor $\epsilon_{ij}$ and $\vb v$ is the fluid velocity $\vb u$.)</p></div>
+<widget name="velgrad">Set the four entries of a two-dimensional velocity gradient and watch a square of fluid deform. The readouts separate dilation, shear and vorticity.</widget>
+<details class="deriv"><summary>Added worked example: simple shear</summary>
+<p>Take $\vb u=(\dot\gamma y,0,0)$. The only non-zero gradient is $\pd_yu_x=\dot\gamma$. Then $\epsilon_{xy}=\epsilon_{yx}=\dot\gamma/2$ and $\omega_{xy}=-\omega_{yx}=\dot\gamma/2$. The trace vanishes, so the volume is unchanged. Simple shear is therefore <b>half pure strain and half rigid rotation</b>. The principal axes of strain lie at $\pm45^\circ$ to the flow.</p></details>
+
+<h3 id="n1-1-5a">Kinematic origin of volumetric deformation</h3>
+<p>The notes prove that $\nabla\cdot\vb u$ is the fractional rate of change of a material volume.</p>
+<fig name="flowmap">The flow map carries the label $\vb q$ of a particle to its position $\vb x(\vb q,t)$ and stretches the volume by $J=\det F$.</fig>
+<details class="deriv" open><summary>Step 1: the deformation gradient</summary>
+<p>Let $\vb q$ label fluid particles (Lagrangian coordinates) and $\vb x(\vb q,t)$ be the <b>flow map</b>: where particle $\vb q$ is at time $t$. Define the <b>deformation gradient</b></p>
+$$F_{ij}(\vb q,t)\equiv\frac{\pd x_i}{\pd q_j}.$$</details>
+<details class="deriv" open><summary>Step 2: how volumes transform</summary>
+<p>A <b>material element</b> is an infinitesimal piece of the continuum that moves with the flow and always consists of the same particles. A small parallelepiped in $\vb q$-space of volume $\d V_0$ occupies, at time $t$, the volume</p>
+$$\d V=J\,\d V_0,\qquad J\equiv\det F.$$</details>
+<details class="deriv" open><summary>Step 3: differentiate</summary>
+<p>$\d V_0$ is constant for a material element, so</p>
+$$\frac{1}{\d V}\frac{D(\d V)}{Dt}=\frac1J\frac{DJ}{Dt}=\frac{D}{Dt}\ln\det F={\rm tr}\Big(F^{-1}\frac{DF}{Dt}\Big).$$
+<p>The last equality holds for any invertible matrix $F(t)$ (Jacobi's formula).</p></details>
+<details class="deriv" open><summary>Step 4: how $F$ evolves</summary>
+<p>At fixed label, time and label derivatives commute, and $D x_i/Dt=u_i$:</p>
+$$\frac{DF_{ij}}{Dt}=\frac{\pd}{\pd q_j}\Big(\frac{Dx_i}{Dt}\Big)=\frac{\pd}{\pd q_j}u_i(\vb x(\vb q,t),t)=\frac{\pd u_i}{\pd x_k}\frac{\pd x_k}{\pd q_j}=\frac{\pd u_i}{\pd x_k}F_{kj},$$
+<p>that is, $DF/Dt=(\nabla\vb u)\,F$ as a matrix product.</p></details>
+<details class="deriv" open><summary>Step 5: combine</summary>
+<p>Insert step 4 into step 3 and use the cyclic property ${\rm tr}(ABC)={\rm tr}(BCA)$:</p>
+$${\rm tr}\big(F^{-1}(\nabla\vb u)F\big)={\rm tr}\big((\nabla\vb u)FF^{-1}\big)={\rm tr}(\nabla\vb u)=\nabla\cdot\vb u.$$</details>
+$$@★ Divergence as relative volume rate@ \frac{1}{\d V}\frac{D(\d V)}{Dt}=\nabla\cdot\vb u$$
+<div class="box margin"><p class="bt">Handwritten note (p. 5)</p><p>★ If $\nabla\cdot\vb u=0$: <b>incompressible</b>.</p></div>
+<nota>
+$\epsilon_{ij}$ :: rate-of-strain tensor (s⁻¹) :: how fast lengths and angles change; what viscosity resists
+$\omega_{ij}$ :: infinitesimal rotation tensor (s⁻¹) :: rigid spinning, which causes no stress
+$\epsilon^{\rm v}_{ij}$, $\epsilon^{\rm s}_{ij}$ :: volumetric and deviatoric parts :: change of size versus change of shape
+$\vb q$ :: Lagrangian label :: names a particle for all time
+$F_{ij}$ :: deformation gradient :: local stretching and rotation of the flow map
+$J=\det F$ :: Jacobian determinant :: ratio of current to initial volume
+</nota>
+
+<h3 id="n1-1-5b">Rotation and the Cauchy–Helmholtz theorem ★</h3>
+<p>The antisymmetric tensor $\omega_{ij}$ is the <mark>infinitesimal rotation tensor</mark>. It has only three independent components and describes infinitesimal rotations of fluid elements. It can be written</p>
+$$\omega_{ij}=-\epsilon_{ijk}w_k,\qquad\vb w=\tfrac12\nabla\times\vb u,$$
+<p>where $\vb w$ is the infinitesimal rotation (pseudo-)vector. (The curl itself, $\nabla\times\vb u$, is the <b>vorticity</b>.)</p>
+<details class="deriv"><summary>Added: check of $\omega_{ij}=-\epsilon_{ijk}w_k$</summary>
+$$\epsilon_{ijk}w_k=\tfrac12\epsilon_{kij}\epsilon_{klm}\pd_lu_m=\tfrac12(\delta_{il}\delta_{jm}-\delta_{im}\delta_{jl})\pd_lu_m=\tfrac12(\pd_iu_j-\pd_ju_i)=-\omega_{ij}.$$</details>
+<details class="adv"><summary>Footnote: why an infinitesimal rotation is antisymmetric</summary>
+<p>Write an infinitesimal transformation as $r'_i=(\delta_{ij}+a_{ij})r_j$ with $|a_{ij}|\ll1$. Rotations are orthogonal, which at first order forces $a_{ij}=-a_{ji}$. For a rotation by $\d\theta$ about the unit vector $\hat{\vb n}$, $\vb r'=\vb r+\d\theta\,(\hat{\vb n}\times\vb r)$, so $a_{ij}=-\epsilon_{ij\ell}n_\ell\,\d\theta$:</p>
+$$a_{ij}=\begin{pmatrix}0&-n_3&n_2\\n_3&0&-n_1\\-n_2&n_1&0\end{pmatrix}\d\theta.\tag{1.9}$$</details>
+<p>With these definitions, (1.4) becomes</p>
+$$@★ Local decomposition of the velocity field@ u_i(x_j+\d x_j)\simeq u_i(x_j)+\epsilon_{ij}\,\d x_j-\epsilon_{ijk}\,\d x_j\,w_k+\mathcal O(\d x_j^2).\tag{1.10}$$
+<div class="box law"><p class="bt">★ Cauchy–Helmholtz theorem</p>
+<p><mark>The infinitesimal motion of a fluid element is the superposition of three contributions:</mark></p>
+<ol><li>a pure rigid-body <b>translation</b>;</li>
+<li>a pure <b>deformation</b> along the principal axes, further decomposed into shear deformation and volume dilation or contraction associated with $\nabla\cdot\vb u$;</li>
+<li>a pure rigid-body <b>rotation</b> associated with the vorticity $\nabla\times\vb u$.</li></ol></div>
+<div class="box margin"><p class="bt">Handwritten note (p. 7)</p><p>Rigid-body translation + deformation + rotation.<br>Shear: change of shape of the fluid without change of volume.</p></div>
+<nota>
+$\vb w=\tfrac12\nabla\times\vb u$ :: infinitesimal rotation vector, the local angular velocity (rad s⁻¹) :: half the vorticity
+$\nabla\times\vb u$ :: vorticity :: measures local spin; central to turbulence
+</nota>
+
+<h2 id="s1-sum">Part 1 summary and self-test</h2>
+<div class="box key"><p class="bt">Key takeaways</p><ul>
+<li>The continuum description holds for scales far above the mean free path.</li>
+<li>Eulerian fields live at fixed points. Lagrangian quantities ride with parcels.</li>
+<li>$D/Dt=\pd_t+\vb u\cdot\nabla$.</li>
+<li>$\pd_ju_i=\epsilon_{ij}+\omega_{ij}$: strain plus rotation.</li>
+<li>$\nabla\cdot\vb u$ is the relative rate of volume change.</li>
+<li>Local motion = translation + deformation + rotation (Cauchy–Helmholtz).</li></ul></div>
+<quiz>
+? A thermometer fixed on a bridge records the river temperature. Which description is this?
++ Eulerian
+- Lagrangian
+- Neither
+- Both at once
+> The measurement is made at a fixed position while different parcels pass.
+? In a steady flow ($\pd_tf=0$ everywhere), the material derivative $Df/Dt$
++ can still be non-zero
+- must vanish
+- equals $\pd_tf$
+- is undefined
+> $(\vb u\cdot\nabla)f$ survives: a parcel moves to places where $f$ differs.
+? Which part of $\pd_ju_i$ describes rigid rotation?
++ The antisymmetric part $\omega_{ij}$
+- The symmetric part $\epsilon_{ij}$
+- The trace
+- The volumetric part
+> $\omega_{ij}$ is equivalent to the rotation vector $\tfrac12\nabla\times\vb u$.
+? For $\vb u=(ax,-ay,0)$, a small blob of fluid
++ changes shape but not volume
+- expands
+- rotates without deforming
+- stays exactly as it was
+> $\nabla\cdot\vb u=a-a=0$ but $\epsilon_{xx}=a$, $\epsilon_{yy}=-a$.
+? $\delta_{ii}$ equals
++ 3
+- 1
+- 0
+- 9
+> The repeated index is summed: $1+1+1$.
+? Solid-body rotation $\vb u=\boldsymbol\Omega\times\vb x$ has a vorticity of
++ $2\boldsymbol\Omega$
+- $\boldsymbol\Omega$
+- zero
+- $\boldsymbol\Omega/2$
+> $\vb w=\tfrac12\nabla\times\vb u=\boldsymbol\Omega$, so $\nabla\times\vb u=2\boldsymbol\Omega$.
+? The advection operator is
++ $\vb u\cdot\nabla$
+- $\nabla\cdot\vb u$
+- $\pd_t$
+- $\nabla^2$
+> $\nabla\cdot\vb u$ is a number; $\vb u\cdot\nabla$ acts on what follows.
+</quiz>
+<cards>
+Material derivative || $\dfrac{Df}{Dt}=\pd_tf+(\vb u\cdot\nabla)f$
+Eulerian description || All variables are functions of position and time, $\rho(\vb x,t)$
+Lagrangian description || Each fluid element is labelled by its initial position and tracked in time
+Rate-of-strain tensor || $\epsilon_{ij}=\tfrac12(\pd_ju_i+\pd_iu_j)$
+Rotation tensor || $\omega_{ij}=\tfrac12(\pd_ju_i-\pd_iu_j)=-\epsilon_{ijk}w_k$
+Volumetric and deviatoric strain rate || $\epsilon^{\rm v}_{ij}=\tfrac13(\nabla\cdot\vb u)\delta_{ij}$, $\epsilon^{\rm s}_{ij}=\epsilon_{ij}-\epsilon^{\rm v}_{ij}$
+Meaning of $\nabla\cdot\vb u$ || Relative rate of change of the volume of a fluid element
+Cauchy–Helmholtz theorem || Local motion = translation + deformation along principal axes + rigid rotation
+</cards>

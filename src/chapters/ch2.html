@@ -1,0 +1,311 @@
+<chapter title="Forces and conservation laws" pages="7–16">
+<div class="box roadmap"><p class="bt">What this part does</p>
+<p>Now causes enter. Neighbouring pieces of fluid push and drag each other through <b>surface forces</b> (stress), and distant agents such as gravity act through <b>body forces</b>. One theorem (Reynolds transport) then turns "mass, momentum and energy are conserved for a moving blob" into local differential equations.</p>
+<ol class="flow"><li>Stress tensor</li><li>Body forces</li><li>Reynolds transport theorem</li><li>Mass</li><li>Momentum</li><li>Angular momentum</li><li>Energy</li></ol></div>
+
+<h2 id="s2-map">Part 2 mind map</h2>
+<p>Selecting an entry opens the place where it is explained. <b>Recall mode</b> hides the details for self-testing.</p>
+<mindmap>
+= Forces and conservation :: Follow a fixed set of particles, balance what enters, leaves and acts, then shrink the volume to a point
+# Surface forces @@ n1-1-6
+- Cauchy stress $\sigma_{ij}$ @@ n1-1-6
+- Traction $s_j=\sigma_{ij}n_i$ @@ n1-1-6
+- $\sigma_{ij}=-p_{\rm m}\delta_{ij}+\tau_{ij}$ @@ n1-1-6a
+- Net force $\vb f=\nabla\cdot\boldsymbol\sigma$ @@ n1-1-6b
+# Body forces @@ n1-1-7
+- Act throughout the volume @@ n1-1-7
+- $\int\rho\,\vb g\,\d V$ @@ n1-1-7
+# Transport theorem @@ n1-2-1
+- Leibniz rule in 1D @@ n1-2-1
+- Volume term plus boundary flux @@ n1-2-1
+- Material volume: $\vb v=\vb u$ @@ n1-2-2
+# Mass and momentum @@ n1-2-3
+- $\pd_t\rho+\nabla\cdot(\rho\vb u)=0$ @@ n1-2-3
+- Sources and sinks $\gamma$ @@ n1-2-3
+- Cauchy: $\rho\,D\vb u/Dt=\rho\vb g+\vb f$ @@ n1-2-4
+# Angular momentum @@ n1-2-5
+- Forces $\sigma_{ij}=\sigma_{ji}$ @@ n1-2-5
+- Six independent stresses @@ n1-2-5
+- Fails for polar media @@ n1-2-5
+# Energy @@ n1-2-6
+- First law @@ n1-2-6
+- $\xi=e+\tfrac12u^2$ @@ n1-2-6
+- Heat flux, work of forces @@ n1-2-6
+* Every conservation law has one shape: rate of change plus divergence of a flux equals sources.
+* Internal forces appear only through the divergence of the stress tensor.
+* The laws hold for any continuum; nothing yet says which fluid it is.
+</mindmap>
+<flow title="How the argument runs">
+a: Cut out a material volume @@ n1-2-2
+b: Surface forces: stress @@ n1-1-6
+c: Body forces: gravity and others @@ n1-1-7
+d: Write the integral balance @@ n1-2-4
+e: Apply Reynolds and divergence theorems @@ n1-2-1
+f*: The volume is arbitrary, so the integrand vanishes @@ n1-2-3
+g*: Local conservation laws @@ n1-2-6
+a > b
+a > c
+b > d
+c > d
+d > e
+e > f
+f > g
+</flow>
+
+<h3 id="n1-1-6">1.1.6 Surface forces and the Cauchy stress tensor ★</h3>
+<p>Consider a small portion of a continuous medium and its interaction with the surroundings. In a gas, molecules cross the boundary at random and carry momentum with them: a changing momentum is felt as a force. In a liquid, short-range intermolecular forces act between molecules on opposite sides of the boundary.</p>
+<p>A macroscopic description uses lengths far larger than the mean free path or the range of those forces. It is then meaningful to assume that <mark>these internal forces act effectively on the surface delimiting the material element</mark>. They are called <mark>surface forces</mark>.</p>
+<p><b>Stress</b> ★ is a <mark>measure of the internal surface force per unit area acting within a deformable body</mark>. Following Cauchy, the stress at any point is a second-order tensor with nine components (the result of the "Cauchy tetrahedron argument", set as homework):</p>
+$$\sigma_{ij}=\begin{pmatrix}\sigma_{11}&\sigma_{12}&\sigma_{13}\\\sigma_{21}&\sigma_{22}&\sigma_{23}\\\sigma_{31}&\sigma_{32}&\sigma_{33}\end{pmatrix}.\tag{1.11}$$
+<fig name="stresscube">Redrawn from the idea of Figure 1.1: on each face the stress vector has one normal and two tangential components.</fig>
+<p>The diagonal elements are <b>normal stresses</b>, which tend to change the <mark>volume of a fluid element</mark>. The off-diagonal elements are <b>shear stresses</b>, which tend to deform it without changing its volume.</p>
+<div class="box tip"><p class="bt">Added: a finer point</p><p>Strictly, only the <b>isotropic</b> part (the average of the diagonal) acts purely on volume. Unequal normal stresses, for example stretching along $x$ while squeezing along $y$, also change shape.</p></div>
+<p>The <b>stress vector</b> or <b>traction</b> on a surface with unit normal $\vb n=(n_1,n_2,n_3)$ is</p>
+$$@★ Cauchy's stress formula@ \vb s=\vb n\cdot\boldsymbol\sigma,\qquad s_j=\sigma_{ij}n_i.$$
+<div class="box margin"><p class="bt">Handwritten note (p. 8)</p><p>Stress$_j=\sigma_{ij}n_i$. Off-diagonal entries: shear stress.</p></div>
+<p>This follows from the <b>Cauchy postulate</b>: <mark>the stress vector depends only on the local surface normal, not on the curvature of the surface</mark>.</p>
+<p>Reading the indices: $\sigma_{ij}$ is the force per unit area <b>in the $j$-direction</b> on a surface <b>perpendicular to the $i$-th axis</b>. Sign convention: stress is positive if it acts in the same direction as the outward normal, so tension is positive and compression negative.</p>
+<widget name="traction">Rotate a cut through a two-dimensional stress state and read the normal and shear parts of the traction. Along the principal directions the shear vanishes.</widget>
+<details class="deriv"><summary>Added: the tetrahedron argument in outline</summary>
+<p>Take a small tetrahedron with three faces perpendicular to the axes and a fourth with normal $\vb n$ and area $\d A$. The face perpendicular to axis $i$ has area $n_i\,\d A$ and outward normal $-\vb e_i$. Newton's law reads mass × acceleration = body force + surface forces. The first two scale with the volume ($\propto L^3$), the surface forces with area ($\propto L^2$). As $L\to0$ the surface forces must balance on their own: $\vb s(\vb n)\,\d A=\sum_i\vb s(\vb e_i)\,n_i\,\d A$. So the traction on any plane is linear in $\vb n$, which is what a tensor does.</p></details>
+
+<h3 id="n1-1-6a">Pressure and the deviatoric stress ★</h3>
+<p>If the normal stress is isotropic, <mark>$\sigma_{11}=\sigma_{22}=\sigma_{33}=-p_{\rm m}$</mark>, it is convenient to introduce the <b>mechanical pressure</b> $p_{\rm m}$ as a scalar. The notes restrict attention from here on to fluids with isotropic normal stress. In general the stress can always be decomposed as</p>
+$$@★ Pressure plus deviatoric stress@ \sigma_{ij}=-p_{\rm m}\delta_{ij}+\tau_{ij},$$
+<p>where $\tau_{ij}$ is the <b>deviatoric stress tensor</b> ★. Taking the trace, with $\tau_{ii}=0$, shows that $p_{\rm m}=-\sigma_{ii}/3$.</p>
+<div class="box margin"><p class="bt">Handwritten note (p. 9)</p><p>$\tau_{ij}$ → shear.</p></div>
+
+<h3 id="n1-1-6b">Net force on a fluid element</h3>
+<p>Take a cube of side $\d L$ centred at $(x,y,z)$ with faces aligned with the axes, and add the forces on its six faces.</p>
+<fig name="cubeforce">Only the difference between the stresses on opposite faces leaves a net force.</fig>
+<details class="deriv" open><summary>Step by step: the $x$-component</summary>
+<p><b>Faces perpendicular to $x$.</b> Face A at $+\d L/2$ has outward normal $(1,0,0)$, so $s_1^{(A)}=\sigma_{11}(x+\d L/2,y,z)$. Face B at $-\d L/2$ has normal $(-1,0,0)$, so $s_1^{(B)}=-\sigma_{11}(x-\d L/2,y,z)$.</p>
+$$s_1^{(A)+(B)}=\sigma_{11}(x+\tfrac{\d L}{2},y,z)-\sigma_{11}(x-\tfrac{\d L}{2},y,z).$$
+<p><b>All six faces</b>, each force being a stress times the face area $\d L^2$:</p>
+$$\d F_1=\Big[\sigma_{11}(x+\tfrac{\d L}{2},y,z)-\sigma_{11}(x-\tfrac{\d L}{2},y,z)\tag{1.12}$$
+$$\quad+\sigma_{21}(x,y+\tfrac{\d L}{2},z)-\sigma_{21}(x,y-\tfrac{\d L}{2},z)+\sigma_{31}(x,y,z+\tfrac{\d L}{2})-\sigma_{31}(x,y,z-\tfrac{\d L}{2})\Big]\d L^2.\tag{1.13}$$
+<p>Divide by the volume $\d V=\d L^3$ and let $\d L\to0$. Each difference becomes a derivative:</p>
+$$\frac{\d F_1}{\d V}=\frac{\pd\sigma_{11}}{\pd x}+\frac{\pd\sigma_{21}}{\pd y}+\frac{\pd\sigma_{31}}{\pd z}=\pd_i\sigma_{i1}.\tag{1.14}$$
+</details>
+<p>The same holds for the other components, so the internal force per unit volume is</p>
+$$f_k=\frac{\pd\sigma_{ik}}{\pd x_i}=-\pd_kp_{\rm m}+\pd_i\tau_{ik},\tag{1.15}$$
+$$@★ Internal force per unit volume@ \vb f=\nabla\cdot\boldsymbol\sigma=-\nabla p_{\rm m}+\nabla\cdot\boldsymbol\tau.\tag{1.16}$$
+<p>The cube argument is a direct illustration of the <b>divergence theorem</b> for tensors. For a continuously differentiable $\boldsymbol\sigma$ and a volume $V$ with piecewise smooth surface $A$ and outward normal $\hat{\vb n}$,</p>
+$$@Divergence theorem (tensor form)@ \int_A\hat{\vb n}\cdot\boldsymbol\sigma\,\d A=\int_V\nabla\cdot\boldsymbol\sigma\,\d V.\tag{1.17}$$
+<div class="box margin"><p class="bt">Handwritten note (p. 10)</p><p>The left-hand side is the <b>force</b>.</p></div>
+<nota>
+$\boldsymbol\sigma$, $\sigma_{ij}$ :: Cauchy stress tensor (Pa) :: complete state of internal force at a point
+$\vb s$ :: stress vector or traction (Pa) :: force per area on a chosen surface
+$\vb n$, $\hat{\vb n}$ :: unit outward normal :: orients a surface element
+$p_{\rm m}=-\sigma_{ii}/3$ :: mechanical pressure (Pa) :: average compressive normal stress
+$\boldsymbol\tau$ :: deviatoric (or viscous) stress (Pa) :: the part due to deformation
+$\vb f$ :: internal force per unit volume (N m⁻³) :: what accelerates a fluid element from within
+</nota>
+
+<h3 id="n1-1-7">1.1.7 Body forces</h3>
+<p>Not all forces need contact. <mark>Long-range forces that act throughout the volume of a body are called body or volume (external) forces.</mark> Gravity acts on all parts of the atmosphere; other examples are electric and magnetic forces and the fictitious forces of non-inertial frames.</p>
+$$@Total body force@ \vb F_{\rm body}=\int_V\rho\,\vb g\,\d V,\tag{1.18}$$
+<p>where $\rho\,\vb g$ is the <b>body-force density</b> and $\vb g$ is the corresponding acceleration, i.e. the body force per unit mass.</p>
+<div class="box margin"><p class="bt">Handwritten note (p. 10)</p><p>Body forces, e.g. gravity.</p></div>
+<fig name="forces">Surface forces act on the skin of the parcel; body forces act on every part of it.</fig>
+
+<h2 id="n1-2">1.2 Fluid equations</h2>
+<p>The traditional fluid model is a set of PDEs derived between the second half of the 18th century and the first half of the 19th from the conservation laws of non-relativistic mechanics. That route is followed here. The same equations can be derived from kinetic theory, first done in the early 1900s.</p>
+
+<h3 id="n1-2-1">1.2.1 Reynolds transport theorem ★</h3>
+<p>Start with the one-dimensional <b>Leibniz integral rule</b>. For a smooth $f(x,t)$ integrated over a moving interval $[a(t),b(t)]$,</p>
+$$@Leibniz rule@ \frac{\d}{\d t}\int_{a(t)}^{b(t)}f\,\d x=\int_{a(t)}^{b(t)}\frac{\pd f}{\pd t}\,\d x+f(b,t)\frac{\d b}{\d t}-f(a,t)\frac{\d a}{\d t}.\tag{1.19}$$
+<p>There are two contributions: the integrand changes inside the interval, and the ends move, sweeping area in or out.</p>
+<fig name="leibniz">The area changes because the curve moves and because the end points move.</fig>
+<p>In three dimensions, take a region $\mathcal V(t)$ with closed surface $\pd\mathcal V(t)$ whose points move with velocity $\vb v$. For $f$ scalar, vector or tensor,</p>
+$$@★ Reynolds transport theorem@ \frac{\d}{\d t}\int_{\mathcal V(t)}f\,\d V=\int_{\mathcal V(t)}\frac{\pd f}{\pd t}\,\d V+\int_{\pd\mathcal V(t)}f\,\vb v\cdot\vb n\,\d A.\tag{1.20}$$
+<p>In words: <mark>the total rate of change of $f$ in the moving volume is the local rate of change inside plus the net flux of $f$ across the bounding surface</mark>.</p>
+<div class="box margin"><p class="bt">Handwritten note (p. 11)</p><p>★ RTT.</p></div>
+<fig name="reynolds">In a time $\d t$ each surface patch sweeps a volume $(\vb v\cdot\vb n)\,\d t\,\d A$.</fig>
+<p>For a vector field $\vb f$ the flux is $\vb f\otimes\vb v$, with $(\vb f\otimes\vb v)\cdot\vb n=\vb f\,(\vb v\cdot\vb n)$. The surface integral becomes a volume integral by the (Gauss–Ostrogradsky) divergence theorem,</p>
+$$\int_{\pd\mathcal V}f\,\vb v\cdot\vb n\,\d A=\int_{\mathcal V}\nabla\cdot(f\,\vb v)\,\d V.\tag{1.21}$$
+<p>Applied component by component, only the rank of the object changes:</p>
+$$\int_{\pd\mathcal V}f\,v_in_i\,\d A=\int_{\mathcal V}\pd_i(fv_i)\,\d V\quad\text{(scalar)}\tag{1.22}$$
+$$\int_{\pd\mathcal V}f_i\,v_jn_j\,\d A=\int_{\mathcal V}\pd_j(f_iv_j)\,\d V\quad\text{(vector)}\tag{1.23}$$
+$$\int_{\pd\mathcal V}f_{ij}\,v_kn_k\,\d A=\int_{\mathcal V}\pd_k(f_{ij}v_k)\,\d V\quad\text{(tensor)}\tag{1.24}$$
+$$@★ Reynolds theorem, volume form@ \frac{\d}{\d t}\int_{\mathcal V(t)}f\,\d V=\int_{\mathcal V(t)}\Big[\frac{\pd f}{\pd t}+\nabla\cdot(f\,\vb v)\Big]\d V.\tag{1.25}$$
+<p class="small">Reynolds (1842–1912) published the theorem in 1903. The divergence theorem was stated by Lagrange (1762), rediscovered by Gauss (1813), proved by Ostrogradsky (1826) and again by Green (1828), yet is usually named after Gauss.</p>
+<widget name="transport">A hump of $f$ sits in an interval whose ends move. The total rate of change equals the inside term plus the two end fluxes.</widget>
+
+<h3 id="n1-2-2">1.2.2 Material volume</h3>
+<p>Let $\vb x(\vb q,t)$ be the flow map and $\mathcal Q$ a fixed region of label space. Then</p>
+$$\mathcal S(t)=\{\vb x(\vb q,t)\,|\,\vb q\in\mathcal Q\}\tag{1.26}$$
+<p>is a <b>material volume</b>: a region that moves and deforms with the flow and always contains the same particles.</p>
+<ol><li>It may deform in shape and size.</li><li>It moves with the fluid: its boundary velocity is the local fluid velocity, $\vb v=\vb u$ on $\pd\mathcal S(t)$.</li></ol>
+<p>Its infinitesimal limit is a <b>material element</b>.</p>
+<table class="plain"><thead><tr><th>Volume type</th><th>Boundary velocity</th><th>Mass crosses the boundary?</th></tr></thead><tbody>
+<tr><td>Fixed (control) volume</td><td>$\vb v=0$</td><td>yes</td></tr>
+<tr><td>Material volume</td><td>$\vb v=\vb u$</td><td>no</td></tr>
+<tr><td>Arbitrary moving volume</td><td>any $\vb v$</td><td>yes, at relative velocity $\vb u-\vb v$</td></tr></tbody></table>
+
+<h3 id="n1-2-3">1.2.3 Conservation of mass: the continuity equation ★</h3>
+<p>No mass crosses $\pd\mathcal S(t)$, so the mass inside is constant:</p>
+$$\frac{\d M}{\d t}=0,\tag{1.27}\qquad M=\int_{\mathcal S(t)}\rho\,\d V.$$
+<details class="deriv" open><summary>Step by step</summary>
+<p>Apply (1.25) with $f=\rho$ and $\vb v=\vb u$:</p>
+$$\int_{\mathcal S(t)}\Big[\frac{\pd\rho}{\pd t}+\nabla\cdot(\rho\vb u)\Big]\d V=0.\tag{1.29}$$
+<p>This holds for <b>every</b> material volume, however small. A continuous integrand whose integral vanishes over every volume must itself vanish.</p></details>
+$$@★ Continuity equation@ \frac{\pd\rho}{\pd t}+\nabla\cdot(\rho\,\vb u)=0.\tag{1.30}$$
+<p>This <mark>continuity equation expresses mass conservation during fluid motion</mark>. Euler first derived it, in a different way, in 1757. Both $\rho$ and $\vb u$ are unknown here; if $\vb u$ is given, (1.30) is often called the <b>mass-advection equation</b>.</p>
+<fig name="continuity">Density in a fixed box falls when more mass flows out than in.</fig>
+<p>Expanding the divergence gives the <b>non-conservative form</b> (while (1.30) is the <b>conservation form</b>):</p>
+$$@Continuity, non-conservative form@ \frac{D\rho}{Dt}+\rho\,\nabla\cdot\vb u=0.\tag{1.31}$$
+<p>It shows that $\nabla\cdot\vb u$ controls how the density of a fluid element changes as it travels, in agreement with <a href="#n1-1-5a">§1.1.5</a>. With the <b>mass flux</b> $\vb j=\rho\vb u$,</p>
+$$\frac{\pd\rho}{\pd t}+\nabla\cdot\vb j=0.\tag{1.32}$$
+<p>If fluid is injected or removed,</p>
+$$@Continuity with sources@ \frac{\pd\rho}{\pd t}+\nabla\cdot\vb j=\gamma,\tag{1.33}$$
+<p>where $\gamma$ is the rate of injection (positive) or removal (negative) of mass per unit volume and time. Mass is conserved only if $\gamma=0$.</p>
+<div class="box margin"><p class="bt">Handwritten note (p. 12, written twice and boxed)</p><p>$\dfrac{\pd\rho}{\pd t}+\nabla\cdot(\rho\vb u)=0$ ★</p></div>
+<nota>
+$\mathcal V(t)$, $\pd\mathcal V(t)$ :: moving region and its surface :: arbitrary control volume
+$\mathcal S(t)$ :: material volume :: always the same particles
+$\mathcal Q$ :: fixed region of labels :: defines which particles belong
+$M$ :: mass in the volume (kg) :: conserved for a material volume
+$\vb j=\rho\vb u$ :: mass flux (kg m⁻² s⁻¹) :: mass crossing unit area per unit time
+$\gamma$ (in 1.33) :: mass source rate (kg m⁻³ s⁻¹) :: not the adiabatic index or surface tension, which reuse the letter later
+</nota>
+
+<h3 id="n1-2-4">1.2.4 Conservation of momentum: the Cauchy equation ★</h3>
+<p>In an inertial frame the momentum $\vb P$ of a material volume changes because of body and surface forces:</p>
+$$\frac{\d\vb P}{\d t}=\vb F_{\rm body}+\vb F_{\rm surface},\tag{1.34}$$
+$$@Momentum balance, integral form@ \frac{\d}{\d t}\int_{\mathcal S}\rho\vb u\,\d V=\int_{\mathcal S}\rho\vb g\,\d V+\int_{\pd\mathcal S}\vb s\,\d A,\tag{1.35}$$
+<p>with $s_j=\sigma_{ij}n_i$.</p>
+<details class="deriv" open><summary>Step by step: from integral to local form</summary>
+<p><b>1.</b> Apply Reynolds' theorem to the left side with $f=\rho\vb u$:</p>
+$$\int_{\mathcal S}\frac{\pd(\rho\vb u)}{\pd t}\d V+\int_{\pd\mathcal S}(\rho\vb u\otimes\vb u)\cdot\vb n\,\d A=\int_{\mathcal S}\rho\vb g\,\d V+\int_{\pd\mathcal S}\vb s\,\d A.\tag{1.36}$$
+<p><b>2.</b> Turn both surface integrals into volume integrals. The stress one gives $\vb f=\nabla\cdot\boldsymbol\sigma$.</p>
+<p><b>3.</b> The volume is arbitrary, so the integrands are equal.</p></details>
+$$@★ Cauchy momentum equation (conservative)@ \frac{\pd(\rho\vb u)}{\pd t}+\nabla\cdot(\rho\,\vb u\otimes\vb u)=\rho\,\vb g+\vb f,\tag{1.37}$$
+$$\pd_t(\rho u_i)+\pd_j(\rho u_iu_j)=\rho g_i+\pd_j\sigma_{ji}.\tag{1.38}$$
+<p>Cauchy obtained this in a manuscript of 1815 (published 1827); a version with a simpler right-hand side had been published by Euler in 1757.</p>
+<details class="deriv" open><summary>Step by step: the form used most often</summary>
+<p>Expand the left side with the product rule and group:</p>
+$$\rho\frac{\pd\vb u}{\pd t}+\vb u\underbrace{\Big[\frac{\pd\rho}{\pd t}+\nabla\cdot(\rho\vb u)\Big]}_{=0\ \text{by continuity}}+\rho(\vb u\cdot\nabla)\vb u=\rho\vb g+\vb f.\tag{1.39}$$
+</details>
+$$\frac{\pd\vb u}{\pd t}+(\vb u\cdot\nabla)\vb u=\vb g+\frac{\vb f}{\rho},\tag{1.40}$$
+$$@★ Cauchy equation of motion@ \frac{D\vb u}{Dt}=\vb g+\frac{\vb f}{\rho}.\tag{1.41}$$
+<p>This is Newton's second law for a fluid element, and coincides with Cauchy's original form.</p>
+<div class="box tip"><p class="bt">Added: why this equation is hard</p><p>The term $(\vb u\cdot\nabla)\vb u$ is <b>non-linear</b>: the velocity transports itself. This single term is the origin of shock waves and of turbulence.</p></div>
+
+<h3 id="n1-2-5">1.2.5 Angular momentum and the symmetry of the stress tensor ★</h3>
+<p>Take a fixed volume $\mathcal V$ with surface $\pd\mathcal V$. The $i$-th component of the torque about the origin $O$ is</p>
+$$d_i=\int_{\mathcal V}\rho\,\epsilon_{ijk}x_jg_k\,\d V+\int_{\pd\mathcal V}\epsilon_{ijk}x_j\sigma_{lk}n_l\,\d A.\tag{1.42}$$
+<details class="deriv" open><summary>Step by step: a scaling argument</summary>
+<p><b>1.</b> Apply the divergence theorem to the surface term and use $\pd_lx_j=\delta_{lj}$:</p>
+$$\int_{\mathcal V}\epsilon_{ijk}\,\pd_l(x_j\sigma_{lk})\,\d V=\int_{\mathcal V}\epsilon_{ijk}\sigma_{jk}\,\d V+\int_{\mathcal V}\epsilon_{ijk}x_j\,\pd_l\sigma_{lk}\,\d V.\tag{1.43}$$
+<p><b>2.</b> Put $O$ inside $\mathcal V$ and shrink the volume, $V\to0$, so that $\rho$, $g_i$, $\sigma_{ij}$ and its derivatives are nearly constant.</p>
+<p><b>3.</b> The body-force torque and the last term contain $\int x_j\,\d V$ and scale as $V^{4/3}$ (a lever arm $\sim V^{1/3}$ times a volume). The term $\int\epsilon_{ijk}\sigma_{jk}\,\d V$ scales only as $V$ and cannot be balanced by the others.</p>
+<p><b>4.</b> The rate of change of angular momentum is smaller still (added: the moment of inertia scales as $V^{5/3}$). A surviving term of order $V$ would give an ever-faster spin as the element shrinks. Hence it vanishes, and since $O$ is arbitrary, $\epsilon_{ijk}\sigma_{jk}=0$. For $i=1$ this reads $\sigma_{23}-\sigma_{32}=0$.</p></details>
+<p>So <mark>the antisymmetric part of the stress tensor vanishes</mark>. <mark>In an ordinary classical fluid, material points possess only translational degrees of freedom. An asymmetric stress tensor would produce an unbalanced local torque</mark>, and a fluid at rest would spin up spontaneously. That is not observed:</p>
+$$@★ Symmetry of the stress tensor@ \sigma_{ij}=\sigma_{ji}.$$
+<p>Hence there are only <b>six</b> independent components, and at every point a frame exists in which the stresses are purely normal (the tensor is diagonal).</p>
+<fig name="torque">Unequal shear stresses on adjacent faces would twist a tiny element with nothing to resist it.</fig>
+<p>This does <b>not</b> hold for all continua. Media with internal rotational degrees of freedom (polar or micropolar continua, such as liquid crystals or suspensions of anisotropic particles) have extra microscopic rotations and couple stresses; their stress need not be symmetric and the more general Cosserat theory (1909) is required.</p>
+<div class="box margin"><p class="bt">Handwritten note (p. 14)</p><p>★ Symmetric → because conservation of angular momentum requires the absence of internal torque. Antisymmetric part → net internal moment.</p></div>
+
+<h3 id="n1-2-6">1.2.6 Conservation of energy ★</h3>
+<p>The first law of thermodynamics: <mark>the rate of change of the total energy in a fluid element equals the rate of heat transferred to it minus the rate of work done by it on its surroundings</mark>,</p>
+$$@★ First law@ \frac{\d E}{\d t}=\frac{\delta Q}{\d t}-\frac{\d W}{\d t}.\tag{1.44}$$
+<p>($\delta Q$ marks that heat is not the change of a state function.) The total energy of an infinitesimal element is</p>
+$$@Total energy per unit mass@ \d E=\rho\Big(e+\tfrac12u^2\Big)\d V=\rho\,\xi\,\d V,\tag{1.45}$$
+<p>where $e$ is the <b>specific internal energy</b> (microscopic motion, measured by the temperature) and $\tfrac12u^2$ is the macroscopic kinetic energy per unit mass. Any potential energy is absorbed into the work term.</p>
+<p><b>Work.</b> A force $\vb F$ on a body moving with velocity $\vb w$ does work at the rate $\vb F\cdot\vb w$. So the power put into the material volume by body and surface forces is</p>
+$$-\frac{\d W}{\d t}=\int_{\mathcal S}\rho\,\vb g\cdot\vb u\,\d V+\int_{\pd\mathcal S}\vb n\cdot\boldsymbol\sigma\cdot\vb u\,\d A.\tag{1.46}$$
+<p>(With $\d W>0$ meaning work done <i>by</i> the fluid, $-\d W/\d t$ is the mechanical power input.)</p>
+<p><b>Heat.</b> The heat-flux vector $\vb q$ points in the direction of thermal-energy transport, so the heat flowing <i>in</i> is</p>
+$$\frac{\delta Q}{\d t}=-\int_{\pd\mathcal S}\vb q\cdot\vb n\,\d A.\tag{1.47}$$
+$$\frac{\d}{\d t}\int_{\mathcal S}\rho\xi\,\d V=-\int_{\pd\mathcal S}\vb q\cdot\vb n\,\d A+\int_{\mathcal S}\rho\,\vb g\cdot\vb u\,\d V+\int_{\pd\mathcal S}\vb n\cdot\boldsymbol\sigma\cdot\vb u\,\d A.\tag{1.48}$$
+<details class="deriv" open><summary>Step by step (added: the notes skip this)</summary>
+<p>Left side: Reynolds with $f=\rho\xi$, $\vb v=\vb u$, gives $\int[\pd_t(\rho\xi)+\nabla\cdot(\rho\xi\vb u)]\d V$. Right side: the divergence theorem turns the two surface integrals into $\int[-\nabla\cdot\vb q+\nabla\cdot(\boldsymbol\sigma\cdot\vb u)]\d V$. Arbitrary volume: equate integrands.</p></details>
+$$@★ Energy equation (conservative)@ \frac{\pd(\rho\xi)}{\pd t}+\nabla\cdot(\rho\xi\vb u)=-\nabla\cdot\vb q+\rho\,\vb u\cdot\vb g+\nabla\cdot(\boldsymbol\sigma\cdot\vb u),\tag{1.49}$$
+$$\pd_t(\rho\xi)+\pd_i(\rho\xi u_i)=-\pd_iq_i+\rho u_ig_i+\pd_i(\sigma_{ij}u_j).\tag{1.50}$$
+<p>Term by term: local rate of change + advection of energy (carried by matter) = heat flux (diffusive, no net transport of matter) + work rate of body forces + work rate of surface forces. It is a <b>scalar</b> equation: all indices are contracted.</p>
+<fig name="balance">All three laws share one structure: storage, advection through the surface, and sources.</fig>
+<table class="plain"><thead><tr><th>Law</th><th>Density</th><th>Flux</th><th>Source</th></tr></thead><tbody>
+<tr><td>Mass</td><td>$\rho$</td><td>$\rho u_j$</td><td>$0$</td></tr>
+<tr><td>Momentum</td><td>$\rho u_i$</td><td>$\rho u_iu_j-\sigma_{ji}$</td><td>$\rho g_i$</td></tr>
+<tr><td>Energy</td><td>$\rho\xi$</td><td>$\rho\xi u_j+q_j-\sigma_{ji}u_i$</td><td>$\rho u_ig_i$</td></tr></tbody></table>
+<nota>
+$\vb g$ :: body force per unit mass (m s⁻²) :: e.g. gravitational acceleration
+$\vb P$ :: total momentum of the volume :: changed only by forces
+$d_i$ :: torque component about $O$ (N m) :: tests the symmetry of stress
+$E$, $Q$, $W$ :: energy, heat added, work done by the fluid (J) :: first law
+$e$ :: specific internal energy (J kg⁻¹) :: thermal reservoir
+$\xi=e+\tfrac12u^2$ :: specific total energy (J kg⁻¹) :: conserved quantity of the energy equation
+$\vb q$ :: heat-flux vector (W m⁻²) :: diffusive transport of heat
+</nota>
+
+<h2 id="s2-sum">Part 2 summary and self-test</h2>
+<div class="box key"><p class="bt">Key takeaways</p><ul>
+<li>$s_j=\sigma_{ij}n_i$; $\sigma_{ij}=-p_{\rm m}\delta_{ij}+\tau_{ij}$; $\vb f=\nabla\cdot\boldsymbol\sigma$.</li>
+<li>Reynolds: $\frac{\d}{\d t}\int f=\int[\pd_tf+\nabla\cdot(f\vb v)]$.</li>
+<li>Mass: $\pd_t\rho+\nabla\cdot(\rho\vb u)=0$.</li>
+<li>Momentum: $\rho\,D\vb u/Dt=\rho\vb g+\nabla\cdot\boldsymbol\sigma$.</li>
+<li>Angular momentum: $\sigma_{ij}=\sigma_{ji}$.</li>
+<li>Energy: equation (1.49).</li></ul></div>
+<quiz>
+? $\sigma_{21}$ is the force per unit area
++ along direction 1 on a face with normal along direction 2
+- along direction 2 on a face with normal along direction 1
+- normal to a face
+- along direction 3
+> First index: orientation of the face. Second index: direction of the force.
+? A uniform stress field $\sigma_{ij}$ exerts on a closed parcel a net force that is
++ zero
+- equal to $-p$ times the volume
+- proportional to the surface area
+- directed along gravity
+> $\vb f=\nabla\cdot\boldsymbol\sigma=0$ when the stress does not vary.
+? For a material volume the boundary velocity equals
++ the local fluid velocity
+- zero
+- the sound speed
+- the mean velocity of the whole volume
+> That is why no mass crosses it.
+? If $D\rho/Dt=0$, the continuity equation says that
++ $\nabla\cdot\vb u=0$
+- $\rho$ is the same everywhere
+- the flow is steady
+- $\vb u=0$
+> $D\rho/Dt=-\rho\nabla\cdot\vb u$.
+? The symmetry of the stress tensor follows from
++ conservation of angular momentum
+- conservation of mass
+- the second law
+- isotropy of space only
+> An antisymmetric part would give unbalanced torques on infinitesimal elements.
+? Which term cancels when the momentum equation is rewritten as $\rho D\vb u/Dt$?
++ $\vb u$ times the continuity equation
+- the pressure gradient
+- the body force
+- the viscous stress
+> The bracket $\pd_t\rho+\nabla\cdot(\rho\vb u)$ is zero.
+? The heat flowing into a volume is
++ $-\oint\vb q\cdot\vb n\,\d A$
+- $+\oint\vb q\cdot\vb n\,\d A$
+- $\int\nabla\cdot\vb q\,\d V$
+- zero for any fluid
+> $\vb n$ points outward, so inflow carries a minus sign.
+? The kinetic energy per unit mass is included in
++ $\xi$
+- $e$
+- $q$
+- $W$
+> $\xi=e+u^2/2$.
+</quiz>
+<cards>
+Cauchy stress formula || $s_j=\sigma_{ij}n_i$
+Mechanical pressure || $p_{\rm m}=-\sigma_{ii}/3$
+Force per unit volume || $\vb f=\nabla\cdot\boldsymbol\sigma$
+Reynolds transport theorem || $\dfrac{\d}{\d t}\int_{\mathcal V}f\,\d V=\int_{\mathcal V}\pd_tf\,\d V+\oint f\,\vb v\cdot\vb n\,\d A$
+Material volume || A region that moves with the fluid and always holds the same particles
+Continuity equation || $\pd_t\rho+\nabla\cdot(\rho\vb u)=0$
+Cauchy equation of motion || $D\vb u/Dt=\vb g+\vb f/\rho$
+Why is $\boldsymbol\sigma$ symmetric? || Otherwise infinitesimal elements would feel an unbalanced torque (angular momentum)
+Specific total energy || $\xi=e+\tfrac12u^2$
+</cards>

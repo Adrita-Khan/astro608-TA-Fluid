@@ -1,0 +1,365 @@
+<chapter title="Turbulence" pages="49–61">
+<div class="box roadmap"><p class="bt">What this part does</p>
+<p>Writing the equations without units shows which numbers decide the character of a flow, above all the <b>Reynolds number</b>. When it is large, flows become turbulent: deterministic yet practically unpredictable. They are then described statistically, which creates the <b>closure problem</b>, and Kolmogorov's theory says how energy travels from large eddies to heat.</p>
+<ol class="flow"><li>Dimensionless equations</li><li>Reynolds number</li><li>Properties of turbulence</li><li>Averaging</li><li>Closure models</li><li>Energy cascade</li></ol></div>
+
+<h2 id="s6-map">Part 6 mind map</h2>
+<p>Selecting an entry opens the place where it is explained. <b>Recall mode</b> hides the details for self-testing.</p>
+<mindmap>
+= Turbulence :: At high Reynolds number, order gives way to a cascade of eddies that is best described by its statistics
+# Dimensionless numbers @@ n1-10-1
+- Strouhal, Froude, Mach @@ n1-10-1
+- Reynolds $\rho_0UL/\mu$ @@ n1-10-2
+- Prandtl $\nu/\alpha$ @@ n1-10-1a
+# Transition @@ n1-10-2a
+- Reynolds' dye experiment @@ n1-10-2a
+- Laminar, transitional, turbulent @@ n1-10-2b
+# Properties @@ n1-10-3
+- Unsteady, irregular, deterministic @@ n1-10-3
+- Sensitive to initial conditions @@ n1-10-3
+- Mixing and dissipation @@ n1-10-3
+- Three-dimensional, intermittent @@ n1-10-3
+# Averaging @@ n1-11-1
+- $\phi=\overline\phi+\phi'$ @@ n1-11-1
+- RANS and Reynolds stress @@ n1-11-1a
+- Favre average @@ n1-11-2
+- Closure problem @@ n1-11-3
+# Models @@ n1-11-4
+- Eddy viscosity, mixing length @@ n1-11-4
+- $k$–$\varepsilon$, Reynolds stress @@ n1-11-4
+- LES and DNS @@ n1-11-4
+# Kolmogorov 1941 @@ n1-11-5
+- Cascade from $L$ to $\eta$ @@ n1-11-5
+- $\eta=(\nu^3/\varepsilon)^{1/4}$ @@ n1-11-5a
+- $E(k)\propto\varepsilon^{2/3}k^{-5/3}$ @@ n1-11-5b
+* One number, the Reynolds number, compares inertia with viscous friction.
+* Averaging buys predictability at the price of unknown correlations that must be modelled.
+* Energy enters at large scales, cascades, and leaves as heat at small ones.
+</mindmap>
+<flow title="How the argument runs">
+a: Remove units from Navier–Stokes @@ n1-10-1
+b*: Reynolds number controls the character @@ n1-10-2
+c: Large Re: instability and turbulence @@ n1-10-3
+d: Average the equations @@ n1-11-1
+e: New unknown stresses: closure problem @@ n1-11-3
+f*: Model them @@ n1-11-4
+g*: Or understand the scales: Kolmogorov @@ n1-11-5
+a > b
+b > c
+c > d
+d > e
+e > f
+e > g
+</flow>
+
+<h2 id="n1-10">1.10 Turbulence</h2>
+<h3 id="n1-10-1">1.10.1 The dimensionless Navier–Stokes equation ★</h3>
+<p>Given the complexity of the equations, sensible approximations help. Much insight into the relative importance of the terms comes from writing the equations in <b>dimensionless form</b>.</p>
+<p>Consider characteristic density $\rho_0$, velocity $U$, pressure $p_0=c_{\rm s}^2\rho_0/\gamma$ (it is natural to scale pressure with the sound speed), constant shear viscosity $\mu$, vanishing bulk viscosity and constant conductivity $k$. The length scale is $L$, boundary conditions vary on a time scale $t_{\rm c}$ (an incoming periodic wave, a rotating body), and the external force per unit mass has size $G$. Define</p>
+$$\vb x^*=\frac{\vb x}{L},\;\vb u^*=\frac{\vb u}{U},\;\vb g^*=\frac{\vb g}{G},\;\rho^*=\frac{\rho}{\rho_0},\;p^*=\frac{p}{p_0},\;t^*=\frac{t}{t_{\rm c}},\qquad\nabla^*=L\nabla.$$
+<p>For time there are two choices, the advection time $t_{\rm s}=L/U$ or the forcing time $t_{\rm c}$; the latter is used.</p>
+$$@★ Dimensionless Navier–Stokes@ \mathrm{St}\,\frac{\pd(\rho^*\vb u^*)}{\pd t^*}+\nabla^*\cdot(\rho^*\vb u^*\otimes\vb u^*)=\frac{1}{\mathrm{Fr}^2}\rho^*\vb g^*-\frac{1}{\gamma\,\mathrm{Ma}^2}\nabla^*p^*+\frac{1}{\mathrm{Re}}\nabla^*\cdot\boldsymbol\tau^*,\tag{1.123}$$
+$$@★ The four numbers@ \mathrm{St}=\frac{t_{\rm s}}{t_{\rm c}},\quad\mathrm{Fr}=\frac{U}{\sqrt{GL}},\quad\mathrm{Ma}=\frac{U}{c_{\rm s}},\quad\mathrm{Re}=\frac{\rho_0UL}{\mu}.\tag{1.124}$$
+<details class="deriv" open><summary>Added, step by step</summary>
+<p>Substituting the scaled variables, the five terms of Navier–Stokes carry the factors</p>
+$$\frac{\rho_0U}{t_{\rm c}},\quad\frac{\rho_0U^2}{L},\quad\rho_0G,\quad\frac{p_0}{L},\quad\frac{\mu U}{L^2}.$$
+<p>Divide all of them by the advective one, $\rho_0U^2/L$:</p>
+$$\frac{L}{Ut_{\rm c}}=\mathrm{St},\quad1,\quad\frac{GL}{U^2}=\frac1{\mathrm{Fr}^2},\quad\frac{p_0}{\rho_0U^2}=\frac{c_{\rm s}^2}{\gamma U^2}=\frac{1}{\gamma\mathrm{Ma}^2},\quad\frac{\mu}{\rho_0UL}=\frac1{\mathrm{Re}}.$$</details>
+<p>Each number (<b>Strouhal, Froude, Mach, Reynolds</b>) measures a term relative to advection and determines the form of the solution.</p>
+<table class="plain"><thead><tr><th>Number</th><th>Meaning</th><th>Limit</th></tr></thead><tbody>
+<tr><td>Strouhal</td><td>importance of unsteadiness relative to advection</td><td>$\mathrm{St}\ll1$: nearly steady</td></tr>
+<tr><td>Froude</td><td>flow speed against the speed change the external acceleration causes over $L$: inertia or gravity? Important in naval architecture and for surface waves</td><td>$\mathrm{Fr}\gg1$: gravity unimportant</td></tr>
+<tr><td>Mach</td><td>importance of compressibility</td><td>$\mathrm{Ma}\ll1$: incompressible; $\mathrm{Ma}\gtrsim1$: shocks may form</td></tr>
+<tr><td>Reynolds</td><td>inertia against viscosity</td><td>$\mathrm{Re}\gg1$: Euler equations in the bulk</td></tr></tbody></table>
+<p>When $\mathrm{Re}\gg1$ viscosity is still essential in thin regions where velocity varies rapidly (boundary layers, shear layers). Unlike viscosity, the <b>pressure-gradient term cannot in general be dropped</b>: it enforces continuity and sets the instantaneous acceleration.</p>
+<fig name="numbers">Which term each dimensionless number weighs against advection.</fig>
+<widget name="numbers">Choose a situation or set speed, size and fluid, and read all the numbers.</widget>
+<h3 id="n1-10-1a">The Prandtl number</h3>
+<p>Doing the same with the energy equation adds</p>
+$$@Prandtl number@ \mathrm{Pr}=\frac{\mu c_p}{k}=\frac{\nu}{\alpha},$$
+<p>the efficiency of <b>momentum diffusion</b> (viscosity) relative to <b>thermal diffusion</b> (conduction). Here $\nu=\mu/\rho$, $\alpha=k/(\rho c_p)$ and $c_p$ is the specific heat at constant pressure <b>per unit mass</b>.</p>
+
+<h3 id="n1-10-2">1.10.2 The Reynolds number ★</h3>
+$$@★ Reynolds number as a ratio of stresses@ \mathrm{Re}=\frac{\rho_0UL}{\mu}=\frac{(\rho_0U)\,U}{\mu\,(U/L)}=\frac{\text{momentum flux}}{\text{viscous shear stress}}=\frac{\text{"inertial" stress scale}}{\text{viscous shear stress}}.\tag{1.125}$$
+<p>"Inertial" refers to the left side of the momentum equation in material form, $\rho\,D\vb u/Dt$: it estimates the stress or pressure difference needed to accelerate or stop a flow of speed $U$ over a length $L$. The viscous shear stress is one contribution to the right side. So <mark>the Reynolds number tells whether viscous forces can dominate the dynamics ($\mathrm{Re}\ll1$) or not ($\mathrm{Re}\gg1$)</mark>. (Astrophysicists often call $\rho u^2$ the <b>ram pressure</b>.)</p>
+<div class="box margin"><p class="bt">Handwritten note (pp. 49–50)</p><p>$\mu_{\rm k}=\mu/\rho$ (kinematic viscosity). $\mathrm{Re}=\dfrac{u\rho L}{\mu}=\dfrac{uL}{\mu_{\rm k}}$.</p></div>
+
+<h3 id="n1-10-2a">Reynolds' experiment</h3>
+<p>Stokes introduced the number in 1851; it is named after Reynolds, who popularised it with experiments published in 1883. He injected a dye streak into water flowing through a smooth transparent pipe and saw the behaviour change dramatically with the speed and the smoothness of the inflow.</p>
+<fig name="reynoldsexp">Redrawn from the idea of Figure 1.4: the three behaviours of the dye streak.</fig>
+<table class="plain"><thead><tr><th>Reynolds number</th><th>Dye streak</th></tr></thead><tbody>
+<tr><td>$\mathrm{Re}<2000$</td><td>straight, very slow diffusion</td></tr>
+<tr><td>$2000<\mathrm{Re}<2300$</td><td>wavy, still little mixing</td></tr>
+<tr><td>$\mathrm{Re}\gtrsim2300$</td><td>mixes immediately with the water</td></tr>
+<tr><td>very quiet inflow</td><td>transition deferred until $\mathrm{Re}\simeq4000$</td></tr></tbody></table>
+<div class="box tip"><p class="bt">Added: the threshold is not a constant of nature</p><p>Laminar pipe flow is stable against infinitesimal disturbances, so the transition depends on the size of the disturbances. With great care, laminar flow has been kept up to Reynolds numbers far above those in the table. About 2000–2300 is the value below which turbulence does not persist.</p></div>
+<widget name="dye">Raise the Reynolds number and watch the dye streak change character.</widget>
+
+<h3 id="n1-10-2b">Laminar, turbulent and transitional flow</h3>
+<p>Reynolds studied the <b>onset of turbulence</b> from a laminar flow.</p>
+<div class="box def"><p class="bt">Laminar flow</p><p>A very orderly flow in which fluid elements travel smoothly along regular paths.</p></div>
+<div class="box def"><p class="bt">Turbulent flow</p><p>A flow with <b>eddies</b> and irregular, seemingly random <b>fluctuations</b>. The velocity at a point fluctuates continuously in magnitude and direction and can be characterised statistically. <mark>Most flows in nature are turbulent.</mark></p></div>
+<div class="box margin"><p class="bt">Handwritten note (p. 51)</p><p>Laminar: $\mathrm{Re}<2000$. Turbulent: $\mathrm{Re}>2000$.</p></div>
+<p>Examples: milk stirred into coffee, chimney smoke, a waterfall, the wind behind a fast car, the fuel–air mixture in an engine, oceans and atmosphere. The word comes from the late Latin <i>turbolentia</i>, "full of disorder and confusion". In astrophysics: molecular clouds, supernova remnants, HII regions, the circumgalactic medium, accretion discs, stellar convection zones and planetary atmospheres. The interstellar medium shows broadband, multi-scale velocity and density fluctuations, often supersonic and magnetised, driven by gravity, stellar feedback such as supernovae, and galactic dynamics.</p>
+<fig name="vortices">Added sketch in the spirit of Leonardo da Vinci's studies of a jet falling into a pool: eddies within eddies.</fig>
+<fig name="boundarylayer">Redrawn from the idea of Figure 1.5: a boundary layer passing from laminar to turbulent, and a dye trace carried across the mean streamlines by eddies.</fig>
+<p>In the laminar region fluid elements follow the streamlines exactly. In the turbulent region eddies of many sizes ride on the mean flow, move the dye across the mean streamlines and make it spread.</p>
+<fig name="signal">Idea of Figure 1.6, with simulated data: velocity at a fixed point against time, and the distribution of its values.</fig>
+<div class="box def"><p class="bt">Transitional flow</p><p>A mixture of laminar and turbulent regions, for example turbulence in the centre of a pipe with laminar flow near the edges, as can happen in the aorta. It is not a separate regime but a state in which both coexist.</p></div>
+<p><b>Link with Reynolds number.</b> Empirically many shear flows are laminar at low $\mathrm{Re}$ (viscosity dominates) and turbulent at high $\mathrm{Re}$ (viscosity small except in thin wall layers and at small scales). The critical value depends on the geometry.</p>
+
+<h3 id="n1-10-3">1.10.3 Properties of turbulent flows ★</h3>
+<p>There is no generally accepted definition of turbulence, but researchers agree on its distinguishing features.</p>
+<table class="plain"><thead><tr><th>Property</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><b>Unsteadiness</b></td><td><mark>the flow varies with time, $\pd\vb u/\pd t\neq0$</mark></td></tr>
+<tr><td><b>Irregularity</b></td><td>disorganised, <mark>chaotic-like</mark>, seemingly random in space and time; broadband aperiodic fluctuations over many coupled scales. Averages are nevertheless well defined</td></tr>
+<tr><td><b>Determinism</b> ★</td><td><mark>not fundamentally stochastic: a non-linear deterministic phenomenon</mark>; Navier–Stokes, as an effective continuum model, reproduces its main qualitative features</td></tr>
+<tr><td><b>Sensitivity to initial conditions</b> ★</td><td><mark>very sensitive to initial conditions and perturbations</mark>, so two runs of the same set-up are never identical in detail</td></tr>
+<tr><td><b>Enhanced mixing</b> ★</td><td><mark>efficient mixing and greatly enhanced transport of momentum, heat and species</mark> compared with laminar flow</td></tr>
+<tr><td><b>Dissipation</b> ★</td><td><mark>kinetic energy is ultimately turned into heat by viscous stresses</mark></td></tr>
+<tr><td><b>Three-dimensionality</b> ★</td><td><mark>sustained (homogeneous, isotropic) turbulence with a forward cascade relies on three-dimensional mechanisms in rotational flows</mark> ($\nabla\times\vb u\neq0$), such as vortex stretching and tilting</td></tr>
+<tr><td><b>Intermittency</b></td><td>activity is unevenly spread in space and time: intense bursts between quiet regions, especially at small scales</td></tr></tbody></table>
+<p><b>The cascade.</b> A turbulent flow contains motions on many length and time scales (an <b>eddy</b> is a coherent swirling structure of size $\ell$ that transports momentum and scalars). Energy is injected at large scales in ordered form (stirring coffee with a spoon) and passed to ever smaller vortices; the smallest turn it into heat. The idea of a hierarchy of eddies was put forward by Richardson (1922) and made quantitative by Kolmogorov (1941). Richardson summed it up in a rhyme:</p>
+<p><i>"Big whorls have little whorls, which feed on their velocity, and little whorls have lesser whorls, and so on to viscosity."</i></p>
+<p>In strictly two-dimensional flows turbulence behaves very differently: energy moves from small to <b>large</b> scales (<b>inverse cascade</b>). In astrophysics and geophysics, rotation, stratification, shear and magnetic fields can make turbulence anisotropic and change how energy moves between scales. Turbulence is often associated with instabilities of laminar flows and is everywhere at large Reynolds number.</p>
+<details class="adv"><summary>Added: why two dimensions are different</summary><p>The vorticity $\boldsymbol\Omega=\nabla\times\vb u$ of an incompressible fluid with constant viscosity obeys $D\boldsymbol\Omega/Dt=(\boldsymbol\Omega\cdot\nabla)\vb u+\nu\nabla^2\boldsymbol\Omega$. The first term on the right stretches and tilts vortex tubes, speeding their spin and making them thinner. In a plane flow $\boldsymbol\Omega$ is perpendicular to the plane while $\vb u$ does not vary along it, so the term is identically zero.</p></details>
+<fig name="stretching">Stretching a vortex tube thins it and spins it up, feeding smaller scales.</fig>
+<nota>
+$\rho_0,U,L,p_0,G$ :: characteristic scales :: turn variables into numbers of order one
+$t_{\rm c}$ (here) :: forcing time scale :: not the collision time of §1.1
+$t_{\rm s}=L/U$ :: advection time :: time to cross the system
+starred symbols :: dimensionless variables :: of order unity
+$\mathrm{St},\mathrm{Fr},\mathrm{Ma},\mathrm{Re},\mathrm{Pr}$ :: Strouhal, Froude, Mach, Reynolds, Prandtl numbers :: control the character of a flow
+$\mu_{\rm k}$ :: kinematic viscosity in the handwriting :: the same as $\nu$
+eddy :: coherent swirling structure of size $\ell$ :: building block of the cascade
+</nota>
+
+<h2 id="n1-11">1.11 Statistical modelling of turbulence</h2>
+<p>Turbulent flows obey deterministic equations, yet <mark>their extreme sensitivity to initial and boundary conditions makes detailed pointwise prediction practically impossible</mark>. At large $\mathrm{Re}$ the velocity fluctuates rapidly over a wide range of scales, so resolving everything is prohibitively expensive and often unnecessary. Turbulence is therefore <mark>described statistically through averaged quantities (mean fields, variances, correlation functions, spectra) rather than instantaneous values</mark>, a viewpoint introduced by Reynolds in 1895.</p>
+
+<h3 id="n1-11-1">1.11.1 Reynolds averaging and decomposition ★</h3>
+<p>Let an overbar denote a <b>Reynolds average</b> (<mark>time, ensemble, or spatial average in homogeneous directions</mark>). A generic variable $\phi$ is split as</p>
+$$@★ Reynolds decomposition@ \phi(\vb x,t)=\overline\phi(\vb x,t)+\phi'(\vb x,t),\tag{1.126}$$
+$$\overline{\phi'}=0.\tag{1.127}$$
+<fig name="decomposition">Redrawn from the idea of Figure 1.7: a turbulent signal as an unsteady mean plus a fluctuation of zero average.</fig>
+<widget name="decomposition">Change the averaging window and see the split between mean and fluctuation change.</widget>
+<details class="adv"><summary>Added: the averaging rules</summary><p>$\overline{\overline\phi}=\overline\phi$, $\overline{\phi+\psi}=\overline\phi+\overline\psi$, $\overline{\pd\phi}=\pd\overline\phi$, and $\overline{\phi\psi}=\overline\phi\,\overline\psi+\overline{\phi'\psi'}$. The last term, the correlation of two fluctuations, is the source of all the trouble. (For a time average over a window, the rules hold when the window is long compared with the fluctuations and short compared with the drift of the mean.)</p></details>
+<h3 id="n1-11-1a">The Reynolds-averaged Navier–Stokes equations ★</h3>
+<p>Applying this to velocity and pressure and averaging gives the <mark>Reynolds-averaged Navier–Stokes (RANS) equations</mark>. For incompressible flow,</p>
+$$@★ RANS momentum equation@ \rho\Big(\frac{\pd\overline u_i}{\pd t}+\overline u_j\,\pd_j\overline u_i\Big)=-\pd_i\overline p+\mu\nabla^2\overline u_i-\pd_j\big(\rho\,\overline{u'_iu'_j}\big),\tag{1.128}$$
+<p>where $R_{ij}=\rho\,\overline{u'_iu'_j}$ is the <b>Reynolds stress tensor</b>: the transport of momentum by turbulent velocity fluctuations.</p>
+<details class="deriv" open><summary>Added, step by step</summary>
+<p><b>1.</b> With $\nabla\cdot\vb u=0$, write the convective term as $\pd_j(u_iu_j)$.</p>
+<p><b>2.</b> Insert $u_i=\overline u_i+u'_i$ and average: $\overline{u_iu_j}=\overline u_i\,\overline u_j+\overline{u'_iu'_j}$, since terms linear in a fluctuation average to zero.</p>
+<p><b>3.</b> Averaging continuity gives $\pd_j\overline u_j=0$, so $\pd_j(\overline u_i\overline u_j)=\overline u_j\pd_j\overline u_i$.</p>
+<p><b>4.</b> All other terms are linear, so they simply acquire overbars.</p></details>
+
+<h3 id="n1-11-2">1.11.2 Favre averaging for compressible turbulence</h3>
+<p>In compressible turbulence density fluctuations correlate with velocity fluctuations. It is convenient to use the <b>Favre</b> (density-weighted) average,</p>
+$$@Favre average@ \widetilde\phi\equiv\frac{\overline{\rho\phi}}{\overline\rho},\tag{1.129}$$
+$$\phi=\widetilde\phi+\phi'',\quad\widetilde{\phi''}=0.\tag{1.130}$$
+<p>The averaged momentum equation then contains the turbulent stress</p>
+$$\mathcal T_{ij}\equiv\overline{\rho\,u''_iu''_j},\tag{1.131}$$
+<p>which generalises the incompressible Reynolds stress.</p>
+
+<h3 id="n1-11-3">1.11.3 The closure problem ★</h3>
+<p>Averaging introduces new unknown correlations (Reynolds or Favre stresses) that depend on the unresolved fluctuations. <mark>The number of unknowns then exceeds the number of equations: this is the closure problem of turbulence.</mark> Any practical <mark>turbulence model</mark> must supply extra relations expressing these correlations through mean quantities.</p>
+<fig name="closurert">Averaging adds six unknown stresses but no new equations.</fig>
+
+<h3 id="n1-11-4">1.11.4 Practical closure strategies</h3>
+<h4>Eddy-viscosity models</h4>
+<p>Assume the turbulent stresses act like an extra viscosity, proportional to the mean strain rate (<b>Boussinesq hypothesis</b>, 1877):</p>
+$$@★ Boussinesq hypothesis@ -R_{ij}=2\mu_{\rm t}\overline S_{ij}-\tfrac23\rho k_{\rm t}\delta_{ij},\tag{1.132}$$
+$$\overline S_{ij}=\tfrac12(\pd_i\overline u_j+\pd_j\overline u_i),\qquad k_{\rm t}=\tfrac12\overline{u'_ku'_k}.\tag{1.133}$$
+<p>The RANS equation then looks like Navier–Stokes for a laminar flow with an <b>effective viscosity</b></p>
+$$\mu_{\rm eff}=\mu+\mu_{\rm t}.\tag{1.134}$$
+<p>The <b>turbulent viscosity</b> $\mu_{\rm t}$ is generally much larger than $\mu$ at high $\mathrm{Re}$ and stands for the enhanced momentum transport by eddies. The closures are simple, robust and common in engineering. But this is a modelling assumption, not a law: unlike $\mu$, <b>$\mu_{\rm t}$ is not a material property</b>; it depends on the flow and needs its own model.</p>
+<h4>Mixing-length theory (MLT)</h4>
+<p>Prandtl introduced it in the 1920s to predict the mean velocity profile and wall shear stress in turbulent boundary layers and pipe flows without solving the turbulent motion. Parcels travel a characteristic <b>mixing length</b> $\ell_m$ before losing their identity, carrying momentum from one region to another. By analogy with kinetic theory,</p>
+$$\mu_{\rm t}\sim\rho\,\ell_m\,\delta u,\tag{1.135}$$
+$$\delta u\sim\ell_m\Big|\frac{\pd\overline u}{\pd y}\Big|,\tag{1.136}$$
+<p>the fluctuations being generated by the mean shear. So $\mu_{\rm t}\sim\rho\,\ell_m^2\,|\pd\overline u/\pd y|$. The mixing length depends on the geometry, not on the material. Böhm-Vitense (1958) adapted the theory to <b>stellar convection</b>; it remains in use in stellar evolution as a one-dimensional recipe for temperature gradients and energy transport.</p>
+<fig name="mixing">A parcel displaced by $\ell_m$ arrives with the "wrong" streamwise velocity.</fig>
+<details class="adv"><summary>Added: the law of the wall follows</summary><p>Near a wall take $\ell_m=\kappa_{\rm K}y$ and a constant shear stress $\tau_{\rm w}=\rho u_\tau^2$ carried by turbulence. Then $u_\tau=\kappa_{\rm K}y\,\d\overline u/\d y$, which integrates to $\overline u=(u_\tau/\kappa_{\rm K})\ln y+$ const: the logarithmic velocity profile, with von Kármán constant $\kappa_{\rm K}\approx0.41$.</p></details>
+<h4>Two-equation models</h4>
+<p>Two extra transport equations are solved, typically for $k_{\rm t}$ and for a second variable setting the length or time scale (the dissipation rate $\varepsilon$ or the specific dissipation rate $\omega$). From them an eddy viscosity $\nu_{\rm t}$ (or $\mu_{\rm t}=\rho\nu_{\rm t}$) closes the stresses through Boussinesq. In the <b>$k$–$\varepsilon$ model</b></p>
+$$@k–ε eddy viscosity@ \nu_{\rm t}\sim C_\mu\frac{k_{\rm t}^2}{\varepsilon},$$
+<p>with equations for production, transport and dissipation of turbulence; $C_\mu$ sets how efficiently turbulence transports momentum (added: the standard value is $0.09$).</p>
+<h4>Reynolds-stress models</h4>
+<p>Transport equations are solved for the whole Reynolds-stress tensor. Anisotropy is captured better than with eddy viscosity, at higher cost.</p>
+<h4>Large-eddy simulation (LES)</h4>
+<p>Solves the filtered, instantaneous Navier–Stokes equations: large motions are resolved, only the smallest are modelled by a <b>subgrid-scale</b> closure.</p>
+<h4>Direct numerical simulation (DNS)</h4>
+<p>Resolves <b>all</b> scales down to the Kolmogorov length $\eta$, below which viscosity smooths the flow and the cascade ends, so no turbulence model is needed. It is the most complete description and extremely expensive at high $\mathrm{Re}$.</p>
+<fig name="ladder">What each strategy computes and what it models, shown on the energy spectrum.</fig>
+<p>The approaches trade accuracy for cost and are chosen by Reynolds number, detail required and application.</p>
+<flow title="Choosing a turbulence approach (added)">
+a?: Can every scale down to the Kolmogorov length be afforded? @@ n1-11-4
+b*: Direct numerical simulation @@ n1-11-4
+c?: Are the large unsteady eddies needed? @@ n1-11-4
+d*: Large-eddy simulation @@ n1-11-4
+e?: Is the anisotropy of the stresses important? @@ n1-11-4
+f*: Reynolds-stress model @@ n1-11-4
+g*: Eddy-viscosity model: mixing length or two equations @@ n1-11-4
+a > b : yes
+a > c : no
+c > d : yes
+c > e : no
+e > f : yes
+e > g : no
+</flow>
+
+<h3 id="n1-11-5">1.11.5 Kolmogorov theory of turbulence ★</h3>
+<p><mark>Kolmogorov's 1941 theory (K41) rests on the idea that at high enough Reynolds number there is a strong separation between large scales, where energy is injected, and small scales, where viscosity dissipates it.</mark> Energy passes from the largest motions to ever smaller ones (the <b>energy cascade</b>) until viscosity converts it into heat.</p>
+<fig name="cascade">The cascade: injection, transfer and dissipation.</fig>
+<h3 id="n1-11-5a">The microscales</h3>
+<p>Kolmogorov argued that <mark>at sufficiently small scales the statistics depend only on the kinematic viscosity $\nu$ and the mean energy dissipation rate per unit mass $\varepsilon$</mark>. Dimensional analysis then gives the Kolmogorov <b>length, velocity and time</b>:</p>
+$$@★ Kolmogorov length@ \eta=\Big(\frac{\nu^3}{\varepsilon}\Big)^{1/4},\tag{1.137}$$
+$$@Kolmogorov velocity@ u_\eta=(\nu\varepsilon)^{1/4},\tag{1.138}$$
+$$@Kolmogorov time@ \tau_\eta=\frac{\eta}{u_\eta}=\Big(\frac{\nu}{\varepsilon}\Big)^{1/2}.\tag{1.139}$$
+<details class="deriv" open><summary>Added, step by step: the dimensional analysis</summary>
+<p>$[\nu]={\rm m^2s^{-1}}$ and $[\varepsilon]={\rm m^2s^{-3}}$. Seek $\eta=\nu^a\varepsilon^b$. Metres: $2a+2b=1$. Seconds: $-a-3b=0$. So $b=-1/4$ and $a=3/4$. The same method gives $u_\eta$ and $\tau_\eta$. Note that $u_\eta\eta/\nu=1$: at the Kolmogorov scale the local Reynolds number is one, so viscosity matters there.</p></details>
+<h3 id="n1-11-5b">The inertial range</h3>
+<p>If $\mathrm{Re}$ is large enough that $\eta\ll L$ (with $L$ the forcing scale), there is an intermediate range</p>
+$$\eta\ll\ell\ll L\tag{1.140}$$
+<p>where both forcing and viscosity are negligible. In this <b>inertial range</b> the cascade carries energy at an almost constant rate, equal in a statistically steady state to $\varepsilon$. Kolmogorov further assumed the inertial-range statistics to be universal and <b>locally isotropic</b> (direction-independent at small scales even if the large flow is not), so they depend only on $\varepsilon$ and $\ell$ (or wavenumber $k\sim1/\ell$).</p>
+<p>The <b>longitudinal velocity increment</b> across a separation $\boldsymbol\ell$, with $\ell=|\boldsymbol\ell|$, is</p>
+$$\delta u_L(\ell)=\big[\vb u(\vb x+\boldsymbol\ell)-\vb u(\vb x)\big]\cdot\frac{\boldsymbol\ell}{\ell},$$
+$$@Inertial-range velocity scaling@ \delta u_L(\ell)\sim(\varepsilon\ell)^{1/3}.\tag{1.141}$$
+$$@★ Kolmogorov five-thirds law@ E(k)\propto\varepsilon^{2/3}k^{-5/3},\tag{1.142}$$
+<p>where $E(k)$ is the kinetic energy per unit mass per unit wavenumber.</p>
+<details class="deriv" open><summary>Added, step by step: where the exponents come from</summary>
+<p><b>Velocity.</b> An eddy of size $\ell$ and speed $u_\ell$ hands on its energy $u_\ell^2$ in one turnover time $\ell/u_\ell$. A constant flux means $u_\ell^3/\ell\sim\varepsilon$, so $u_\ell\sim(\varepsilon\ell)^{1/3}$.</p>
+<p><b>Spectrum.</b> $[E]={\rm m^3s^{-2}}$ and $[k]={\rm m^{-1}}$. Seek $E=C\varepsilon^ak^b$. Seconds: $-3a=-2$. Metres: $2a-b=3$. So $a=2/3$, $b=-5/3$.</p>
+<p><b>Range of scales.</b> The large eddies fix $\varepsilon\sim U^3/L$. Then $L/\eta\sim\mathrm{Re}^{3/4}$ with $\mathrm{Re}=UL/\nu$. A three-dimensional DNS therefore needs of order $\mathrm{Re}^{9/4}$ grid points.</p></details>
+<fig name="spectrum">Redrawn from the idea of Figure 1.8: the K41 energy spectrum.</fig>
+<widget name="cascade">Set the large scale, the speed and the viscosity and see how far the inertial range stretches.</widget>
+<p><b>Real numbers.</b> In everyday turbulence the largest eddies span centimetres to metres, while $\eta\simeq10\,\mu$m in water and $0.1$ mm in air. In the atmospheric boundary layer $L\simeq10^2$–$10^3$ m and $\eta\simeq10^{-4}$ m, a separation $L/\eta\sim10^6$–$10^7$.</p>
+<p>K41 explains why turbulence transports momentum and energy so efficiently and underlies many models. Experiments and high-resolution simulations show approximately K41 scaling over a wide range of Reynolds numbers; finite $\mathrm{Re}$ and large-scale anisotropy cause modest deviations.</p>
+<p><b>Limitation.</b> K41 assumes uniform dissipation. In reality it is highly <b>intermittent</b>, occurring in intense localised bursts. Kolmogorov proposed a refinement in 1962, and later models such as She–Lévêque (1994) modify the scaling exponents while keeping the cascade picture.</p>
+
+<h3 id="n1-11-6">1.11.6 Concluding remarks</h3>
+<p>The statistical picture started by Kolmogorov gives a phenomenological description of turbulence, but the phenomenon remains extraordinarily complex: a fully predictive first-principles theory is still lacking and many fundamental questions are open.</p>
+<p>Well-known remarks make the point. Horace Lamb is reported to have said (1932) that in heaven he hoped for enlightenment on quantum electrodynamics and on the turbulent motion of fluids, and was rather optimistic only about the former. A popular anecdote has Heisenberg wishing to ask God "why relativity, and why turbulence", expecting an answer only to the first. Feynman is often quoted as calling turbulence "the most important unsolved problem of classical physics".</p>
+<nota>
+$\overline\phi$, $\phi'$ :: Reynolds mean and fluctuation :: $\overline{\phi'}=0$
+$\widetilde\phi$, $\phi''$ :: Favre (density-weighted) mean and fluctuation :: for compressible flow
+$R_{ij}=\rho\overline{u'_iu'_j}$ :: Reynolds stress (Pa) :: momentum carried by eddies
+$\mathcal T_{ij}$ :: Favre turbulent stress :: compressible analogue
+$\mu_{\rm t}$, $\nu_{\rm t}$ :: turbulent (eddy) viscosity :: a property of the flow, not the fluid
+$\overline S_{ij}$ :: mean rate of strain :: same as $\epsilon_{ij}$ for the mean flow
+$k_{\rm t}$ :: turbulent kinetic energy per unit mass (m² s⁻²) :: strength of the fluctuations
+$\ell_m$ :: mixing length (m) :: distance a parcel keeps its identity
+$\varepsilon$ :: mean dissipation rate per unit mass (m² s⁻³) :: energy flux through the cascade
+$\omega$ (in 1.11.4) :: specific dissipation rate (s⁻¹) :: not the rotation tensor
+$\eta,u_\eta,\tau_\eta$ :: Kolmogorov length, velocity, time :: smallest eddies
+$E(k)$ :: energy spectrum (m³ s⁻²) :: energy distribution over scales
+$k$ (in 1.142) :: wavenumber (m⁻¹) :: inverse size; not the thermal conductivity
+K41, RANS, LES, DNS, MLT :: Kolmogorov 1941; Reynolds-averaged Navier–Stokes; large-eddy simulation; direct numerical simulation; mixing-length theory :: standard abbreviations
+</nota>
+
+<details class="adv"><summary>People named in the notes</summary>
+<table class="plain"><thead><tr><th>Name</th><th>Lived</th><th>Appears here for</th></tr></thead><tbody>
+<tr><td>d'Alembert</td><td>1717–1783</td><td>one-dimensional wave equation</td></tr>
+<tr><td>Euler</td><td>1707–1783</td><td>continuum mechanics, ideal-fluid equations, sound</td></tr>
+<tr><td>Laplace</td><td>1749–1827</td><td>adiabatic sound speed</td></tr>
+<tr><td>Fourier</td><td>1768–1830</td><td>heat conduction, Fourier series</td></tr>
+<tr><td>Navier</td><td>1785–1836</td><td>viscous equations of motion</td></tr>
+<tr><td>Cauchy</td><td>1789–1857</td><td>stress tensor, momentum equation</td></tr>
+<tr><td>Poiseuille</td><td>1797–1869</td><td>pipe flow, the unit poise</td></tr>
+<tr><td>Hagen</td><td>1797–1884</td><td>pipe-flow experiments</td></tr>
+<tr><td>W. Froude</td><td>1810–1879</td><td>Froude number, ship hydrodynamics</td></tr>
+<tr><td>Stokes</td><td>1819–1903</td><td>Navier–Stokes equation, Stokes' assumption</td></tr>
+<tr><td>Hagenbach</td><td>1833–1910</td><td>derivation of the pipe-flow law</td></tr>
+<tr><td>Mach</td><td>1838–1916</td><td>Mach number</td></tr>
+<tr><td>Reynolds</td><td>1842–1912</td><td>transport theorem, transition, averaging</td></tr>
+<tr><td>Boussinesq</td><td>1842–1929</td><td>eddy viscosity</td></tr>
+<tr><td>Lamb</td><td>1849–1934</td><td>classic text on hydrodynamics, the remark above</td></tr>
+<tr><td>Strouhal</td><td>1850–1922</td><td>Strouhal number</td></tr>
+<tr><td>Hadamard</td><td>1865–1963</td><td>well-posed problems</td></tr>
+<tr><td>Prandtl</td><td>1875–1953</td><td>boundary layers, mixing length</td></tr>
+<tr><td>Richardson</td><td>1881–1953</td><td>energy cascade</td></tr>
+<tr><td>Heisenberg</td><td>1901–1976</td><td>quantum theory, early work on turbulence</td></tr>
+<tr><td>Kolmogorov</td><td>1903–1987</td><td>statistical theory of turbulence</td></tr>
+<tr><td>Cattaneo</td><td>1911–1979</td><td>finite-speed heat conduction</td></tr>
+<tr><td>Feynman</td><td>1918–1988</td><td>remark on turbulence</td></tr>
+<tr><td>Böhm-Vitense</td><td>1923–2017</td><td>mixing-length theory of stellar convection</td></tr></tbody></table></details>
+
+<h2 id="s6-sum">Part 6 summary and self-test</h2>
+<div class="box key"><p class="bt">Key takeaways</p><ul>
+<li>St, Fr, Ma, Re weigh terms against advection; Pr compares diffusivities.</li>
+<li>$\mathrm{Re}=\rho UL/\mu$: inertia over viscous stress.</li>
+<li>Turbulence: unsteady, irregular, deterministic, sensitive, mixing, dissipative, three-dimensional, intermittent.</li>
+<li>$\phi=\overline\phi+\phi'$ gives RANS with Reynolds stress, and the closure problem.</li>
+<li>Closures: eddy viscosity, MLT, two-equation, Reynolds stress; LES and DNS.</li>
+<li>K41: $\eta=(\nu^3/\varepsilon)^{1/4}$ and $E(k)\propto\varepsilon^{2/3}k^{-5/3}$.</li></ul></div>
+<quiz>
+? Water ($\nu=10^{-6}$ m²/s) flows at 0.5 m/s in a pipe of 2 cm diameter. The Reynolds number is
++ $10^4$
+- $10^2$
+- $10^6$
+- $0.04$
+> $UD/\nu=0.5\times0.02/10^{-6}$.
+? Turbulence is
++ deterministic but very sensitive to initial conditions
+- fundamentally random
+- possible only in compressible fluids
+- always steady
+> Non-linear deterministic dynamics.
+? The Reynolds stress arises from
++ averaging the non-linear advection term
+- the molecular viscosity
+- gravity
+- the equation of state
+> $\overline{u_iu_j}\neq\overline u_i\,\overline u_j$.
+? The closure problem means
++ there are more unknowns than equations after averaging
+- the pipe is closed
+- energy is not conserved
+- Navier–Stokes is linear
+> New correlations appear with no equations for them.
+? The turbulent viscosity $\mu_{\rm t}$
++ depends on the flow, not only on the fluid
+- is a material constant
+- is always smaller than $\mu$
+- vanishes at high Re
+> It models eddy transport.
+? Which approach uses no turbulence model?
++ DNS
+- RANS
+- LES
+- $k$–$\varepsilon$
+> All scales down to $\eta$ are resolved.
+? In the inertial range the energy spectrum behaves as
++ $k^{-5/3}$
+- $k^{-1}$
+- $k^{2}$
+- $k^{-3}$
+> Dimensional analysis with $\varepsilon$ and $k$.
+? Increasing $\varepsilon$ at fixed viscosity makes the Kolmogorov length
++ smaller
+- larger
+- unchanged
+- infinite
+> $\eta\propto\varepsilon^{-1/4}$.
+? A strictly two-dimensional turbulent flow transfers energy
++ towards larger scales
+- towards smaller scales only
+- nowhere
+- directly into heat at large scales
+> The inverse cascade: no vortex stretching.
+</quiz>
+<cards>
+Reynolds number || $\mathrm{Re}=\rho_0UL/\mu=UL/\nu$
+Froude number || $\mathrm{Fr}=U/\sqrt{GL}$
+Strouhal number || $\mathrm{St}=t_{\rm s}/t_{\rm c}=L/(Ut_{\rm c})$
+Prandtl number || $\mathrm{Pr}=\mu c_p/k=\nu/\alpha$
+Reynolds decomposition || $\phi=\overline\phi+\phi'$ with $\overline{\phi'}=0$
+Reynolds stress || $R_{ij}=\rho\,\overline{u'_iu'_j}$
+Favre average || $\widetilde\phi=\overline{\rho\phi}/\overline\rho$
+Closure problem || Averaging creates more unknowns than equations
+Boussinesq hypothesis || $-R_{ij}=2\mu_{\rm t}\overline S_{ij}-\tfrac23\rho k_{\rm t}\delta_{ij}$
+Mixing length viscosity || $\mu_{\rm t}\sim\rho\,\ell_m^2\,|\pd\overline u/\pd y|$
+Kolmogorov length || $\eta=(\nu^3/\varepsilon)^{1/4}$
+Five-thirds law || $E(k)\propto\varepsilon^{2/3}k^{-5/3}$
+</cards>

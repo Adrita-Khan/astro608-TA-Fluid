@@ -1,0 +1,22 @@
+= Fluid dynamics :: Conservation laws plus material laws, solved with the right approximations
+# 1. Continuum and kinematics @@ s1-map
+- Fields, material derivative @@ n1-1-4
+- Strain and rotation @@ n1-1-5
+# 2. Forces and conservation @@ s2-map
+- Stress tensor @@ n1-1-6
+- Mass, momentum, energy @@ n1-2-3
+# 3. Constitutive laws @@ s3-map
+- Newtonian fluid, Navier–Stokes @@ n1-3-3
+- State equations, Fourier @@ n1-3-7
+# 4. The complete model @@ s4-map
+- Boundary conditions @@ n1-4-4
+- Ideal fluid, Euler @@ n1-5-1
+# 5. Waves and regimes @@ s5-map
+- Sound and Mach number @@ n1-6
+- Poiseuille, flow lines @@ n1-8
+# 6. Turbulence @@ s6-map
+- Reynolds number, averaging @@ n1-10-2
+- Kolmogorov cascade @@ n1-11-5
+* Conserve first, then say what the material is, then say what happens at the edges.
+* Dimensionless numbers decide which terms matter.
+* Non-linear advection is the source of both the richness and the difficulty of fluids.

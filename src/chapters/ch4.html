@@ -1,0 +1,270 @@
+<chapter title="The complete model and ideal fluids" pages="27–34">
+<div class="box roadmap"><p class="bt">What this part does</p>
+<p>Everything is assembled into one closed system. A system of PDEs still does not fix a flow until the <b>initial state</b> and what happens at the <b>edges</b> are stated. The part ends with how such problems are computed and with the simplest model of all, the ideal fluid.</p>
+<ol class="flow"><li>Assemble the Newtonian equations</li><li>Initial data</li><li>Boundary and interface conditions</li><li>Computation</li><li>Ideal-fluid limit</li></ol></div>
+
+<h2 id="s4-map">Part 4 mind map</h2>
+<p>Selecting an entry opens the place where it is explained. <b>Recall mode</b> hides the details for self-testing.</p>
+<mindmap>
+= The complete model :: Ten equations for ten unknowns, made definite only by initial and boundary conditions
+# The system @@ n1-4
+- Conservative form @@ n1-4
+- Non-conservative form @@ n1-4-1
+- Ten unknowns, ten relations @@ n1-4
+# A well-defined problem @@ n1-4-2
+- Cauchy (initial value) problem @@ n1-4-2
+- Hadamard: exists, unique, continuous @@ n1-4-3
+- Navier–Stokes millennium problem @@ n1-4-3a
+# Boundary types @@ n1-4-4
+- Dirichlet: value given @@ n1-4-4
+- Neumann: derivative or flux given @@ n1-4-4
+- Robin: combination @@ n1-4-4
+# Physical conditions @@ n1-4-4a
+- Inflow and outflow @@ n1-4-4a
+- Solid wall: no slip @@ n1-4-4b
+- Two fluids: velocity and stress balance @@ n1-4-4c
+- Free surface: moves with fluid @@ n1-4-4d
+# Computation @@ n1-4-5
+- Discretise space and time @@ n1-4-5
+- Integrate, then post-process @@ n1-4-5
+# Ideal fluid @@ n1-5-1
+- $\mu=\zeta=k=0$ @@ n1-5-1
+- Euler equations @@ n1-5-1
+- At walls only $\vb u\cdot\vb n$ is fixed @@ n1-4-4b
+* Boundary conditions carry physics that the local conservation laws do not contain.
+* The same equations with different walls give different flows.
+* Idealisations are chosen to isolate one effect, here inertia against pressure.
+</mindmap>
+<flow title="How the argument runs">
+a: Conservation laws plus material laws @@ n1-4
+b*: Newtonian-fluid system @@ n1-4
+c: Initial data @@ n1-4-2
+d: Boundary conditions @@ n1-4-4
+e?: Is the problem well posed? @@ n1-4-3
+f*: Solve, usually numerically @@ n1-4-5
+a > b
+b > c
+b > d
+c > e
+d > e
+e > f
+</flow>
+
+<h2 id="n1-4">1.4 Final form of the Newtonian-fluid equations</h2>
+<p>Putting all results together, the complete model of a Newtonian fluid is</p>
+$$@★ Mass@ \pd_t\rho+\pd_i(\rho u_i)=0$$
+$$@★ Momentum@ \pd_t(\rho u_i)+\pd_j(\rho u_ju_i)=\rho g_i-\pd_ip+\pd_i(\zeta\,\pd_ku_k)+\pd_j\Big[2\mu\Big(\pd_{(j}u_{i)}-\tfrac13\pd_ku_k\,\delta_{ij}\Big)\Big]$$
+$$@★ Energy@ \pd_t(\rho\xi)+\pd_i(\rho\xi u_i)=\rho u_ig_i-\pd_i(pu_i)+\pd_i(k\,\pd_iT)+\pd_i\big(\zeta(\pd_ku_k)u_i\big)+\pd_i\Big[2\mu\Big(\pd_{(j}u_{i)}-\tfrac13\pd_ku_k\,\delta_{ij}\Big)u_j\Big]$$
+$$p=p(\rho,T),\quad e=e(\rho,T),\quad\mu=\mu(\rho,T),\quad\zeta=\zeta(\rho,T),\quad k=k(\rho,T).\tag{1.73}$$
+<p>This set, sometimes called the <b>Navier–Stokes system</b>, is in <b>conservative form</b>: every PDE reads <i>local time rate of change + divergence of a flux = source terms</i>. The body force $g_i$ is assumed expressible through the fluid variables; for a self-gravitating fluid it follows from $\rho$ by Poisson's equation.</p>
+<fig name="system">How the ten unknowns are tied together.</fig>
+<details class="deriv" open><summary>Added: counting unknowns and equations</summary>
+<table class="plain"><thead><tr><th>Unknowns</th><th>Count</th><th>Equations</th><th>Count</th></tr></thead><tbody>
+<tr><td>$\rho$</td><td>1</td><td>continuity</td><td>1</td></tr>
+<tr><td>$u_i$</td><td>3</td><td>momentum</td><td>3</td></tr>
+<tr><td>$p,e,T$</td><td>3</td><td>energy, $p(\rho,T)$, $e(\rho,T)$</td><td>3</td></tr>
+<tr><td>$\mu,\zeta,k$</td><td>3</td><td>three transport laws</td><td>3</td></tr>
+<tr><th>Total</th><th>10</th><th></th><th>10</th></tr></tbody></table></details>
+<p>Coupled with initial, interface and boundary conditions, all dependent variables can in principle be found as functions of position and time.</p>
+
+<h3 id="n1-4-1">1.4.1 Non-conservative form</h3>
+<p>Rewritten with Lagrangian derivatives:</p>
+$$@Mass (Lagrangian)@ \frac{D\rho}{Dt}=-\rho\,\pd_iu_i$$
+$$@Momentum (Lagrangian)@ \rho\frac{Du_i}{Dt}=\rho g_i-\pd_ip+\pd_j\Big[2\mu\Big(\pd_{(j}u_{i)}-\tfrac13\pd_ku_k\delta_{ij}\Big)\Big]+\pd_i(\zeta\,\pd_ku_k)$$
+$$@Total energy (Lagrangian), corrected@ \rho\frac{D\xi}{Dt}=\rho u_ig_i-\pd_i(pu_i)+\pd_i(k\,\pd_iT)+\pd_i\Big[2\mu\Big(\pd_{(j}u_{i)}-\tfrac13\pd_ku_k\delta_{ij}\Big)u_j\Big]+\pd_i\big(\zeta(\pd_ku_k)u_i\big)\tag{1.74}$$
+<p>together with the same five material relations.</p>
+<div class="box check"><p class="bt">Check this in the notes (eq. 1.74, energy line): important for calculations</p><p>The notes print $\rho\,D\xi/Dt=-p\,\pd_iu_i+\dots$ Since $\xi=e+\tfrac12u^2$ is the <b>total</b> energy, subtracting $\xi\times$ continuity from the conservative equation leaves $\rho u_ig_i-\pd_i(pu_i)$, that is $-p\,\pd_iu_i-u_i\pd_ip+\rho u_ig_i$. The printed line is missing the last two terms. The form $-p\,\pd_iu_i$ alone belongs to the <b>internal</b> energy equation below.</p></div>
+<details class="deriv" open><summary>Added, step by step: the internal-energy equation</summary>
+<p>Multiply the momentum equation by $u_i$ to get the kinetic-energy equation:</p>
+$$\rho\frac{D}{Dt}\Big(\tfrac12u^2\Big)=\rho u_ig_i-u_i\pd_ip+u_i\,\pd_j\tau_{ij}.$$
+<p>Subtract it from the total-energy equation. Use $\pd_j(\tau_{ij}u_i)-u_i\pd_j\tau_{ij}=\tau_{ij}\pd_ju_i$:</p>
+$$@★ Internal energy equation@ \rho\frac{De}{Dt}=-p\,\nabla\cdot\vb u+\nabla\cdot(k\nabla T)+\zeta(\nabla\cdot\vb u)^2+2\mu\,\epsilon^{\rm s}_{ij}\epsilon^{\rm s}_{ij}.$$
+<p>Four effects heat or cool a parcel: reversible compression work, conduction, bulk-viscous heating and shear-viscous heating. The last two are never negative.</p></details>
+
+<h3 id="n1-4-2">1.4.2 The Cauchy problem ★</h3>
+<p>Often the aim is to predict how a flow evolves from a prescribed initial state. Mathematically this is the <mark>Cauchy problem (initial value problem)</mark>, in which the <mark>fluid variables, such as density, velocity and temperature, are specified throughout the spatial domain at an initial time $t=t_0$</mark>. Given suitable data, one seeks a solution consistent with the equations at later times.</p>
+<p>Usually initial conditions alone are not enough. <b>Boundary and interface conditions</b> must describe how the fluid interacts with solid walls, free surfaces or other fluids. Together with the initial data they decide whether the problem is well posed and physically meaningful.</p>
+
+<h3 id="n1-4-3">1.4.3 Well-posed problems</h3>
+<p>In the sense of <b>Hadamard</b>, a problem is <b>well posed</b> if a solution <b>exists</b>, is <b>unique</b>, and <b>depends continuously on the data</b>. Different boundary conditions can give qualitatively different flows even with the same equations and material. The choice is dictated by the physical set-up and must match the continuum assumptions and the type of equations (inviscid or viscous, compressible or incompressible). No universal theorem guarantees that an arbitrary PDE system satisfies Hadamard's criteria.</p>
+
+<h3 id="n1-4-3a">The Navier–Stokes existence and smoothness problem</h3>
+<p>The notes state that it is not known whether solutions of (1.73) for viscous fluids always remain smooth and physically meaningful, or whether singularities can develop in finite time from smooth initial data. This is one of the seven <b>Millennium Prize Problems</b> set out in 2000 by the Clay Mathematics Institute (Cambridge, Massachusetts), each carrying one million US dollars. The Institute's description stresses that the equations are believed to explain both gentle waves and turbulent air, yet remain poorly understood mathematically.</p>
+<p>The notes record that only the Poincaré conjecture had been solved, by Grigory Perelman, who declined the prize (2010) and the Fields Medal (2006), and that claimed Navier–Stokes proofs by Penny Smith (2006) and Mukhtarbay Otelbaev (2013) were found to be flawed.</p>
+<div class="box tip"><p class="bt">Added: update since the notes (checked 9 December 2026)</p>
+<p>On 8 September 2026 OpenAI announced an AI-generated proof, with a machine-checkable formalisation, that an incompressible fluid starting at rest and driven by a <b>smooth external force</b> can develop a singularity in finite time. The official problem statement allows such a force. On 11 September 2026 the Clay Institute announced that the problem had apparently been settled, adding that its process for evaluating the work and assigning credit is deliberately unhurried.</p>
+<p>The question <b>without</b> an external force is not decided by that result, and its significance has been debated. For an examination, it is worth asking the lecturer which status is expected.</p>
+<p class="small">Sources: <a href="https://openai.com/index/navier-stokes-solution/" rel="noopener" target="_blank">OpenAI announcement</a>; <a href="https://www.claymath.org/news/navier-stokes-announcement/" rel="noopener" target="_blank">Clay Mathematics Institute statement</a>.</p></div>
+
+<h3 id="n1-4-4">1.4.4 Boundary and interface conditions ★★★</h3>
+<p>These conditions play a crucial role in analytical and numerical treatments. They control phenomena such as boundary layers, instabilities and turbulence. <mark>In numerical simulations, inappropriate or inconsistent boundary conditions are often the dominant source of error or instability.</mark> Formulating them carefully is as important as deriving the equations.</p>
+<p>The equations express local conservation and do not by themselves determine a flow. <mark>The additional conditions specify how the fluid interacts with its surroundings and how it behaves at the limits of the spatial domain.</mark> Physically they say whether fluid can enter or leave, whether it sticks or slips on solids, how stresses pass across interfaces and how heat is exchanged. Without them there are infinitely many solutions, many unphysical.</p>
+<p>Mathematically there are three broad classes:</p>
+<table class="plain"><thead><tr><th>Class</th><th>What is prescribed</th><th>Example</th></tr></thead><tbody>
+<tr><td><b>Dirichlet</b></td><td>the value of a field</td><td>velocity or temperature at a wall</td></tr>
+<tr><td><b>Neumann</b></td><td>the normal derivative or flux</td><td>stress or heat flux</td></tr>
+<tr><td><b>Robin</b> (mixed)</td><td>a linear combination of the two</td><td>convective cooling</td></tr></tbody></table>
+<fig name="bctypes">The three mathematical classes applied to a temperature field at a wall.</fig>
+
+<h3 id="n1-4-4a">Inflow and outflow boundaries</h3>
+<p>At open boundaries one usually prescribes velocity (or mass flux), temperature and perhaps composition at <b>inflow</b> (Dirichlet). At <b>outflow</b> one typically prescribes a pressure level or assumes vanishing normal gradients of velocity and temperature (Neumann), so that fluid leaves with little artificial reflection. The choice matters greatly in simulations.</p>
+
+<h3 id="n1-4-4b">Fluid–solid interfaces ★</h3>
+<p>For a viscous fluid at a solid boundary it is generally <mark>assumed that the fluid sticks to the surface, so that fluid and solid velocities coincide there</mark>: the <b>no-slip condition</b>,</p>
+$$@★ No-slip condition@ \vb u=\vb v_{\rm solid}.\tag{1.75}$$
+<p>It contains both <b>no penetration</b> (normal components equal) and <b>no tangential slip</b> (tangential components equal). It agrees excellently with experiment in the continuum regime, though it breaks down at molecular scales.</p>
+<p>For <b>inviscid fluids</b> ($\mu=\zeta=0$) no-slip does <b>not</b> apply. Only impermeability is imposed,</p>
+$$@★ Impermeability (free slip)@ \vb u\cdot\vb n=\vb v_{\rm solid}\cdot\vb n,\tag{1.76}$$
+<p>with $\vb n$ the unit normal to the interface; the tangential velocity is free (<b>free slip</b>).</p>
+<fig name="slip">No-slip for a viscous fluid, free slip for an ideal one.</fig>
+<p>Thermal wall conditions may fix the temperature (Dirichlet), the heat flux (Neumann) or a combination (Robin), e.g. convective exchange with the environment.</p>
+
+<h3 id="n1-4-4c">Interfaces between two immiscible fluids</h3>
+<p>Immiscible fluids (1) and (2) do not mix at molecular level and stay separated by a well-defined interface. The <b>kinematic condition</b> is <mark>continuity of velocity across the interface</mark>:</p>
+$$\vb u^{(1)}=\vb u^{(2)}.\tag{1.77}$$
+<p>(The interface is a material surface shared by both fluids, so the same particles have one velocity, all three components.) The <b>dynamic condition</b> <mark>requires a balance of stresses</mark>. Surface tension $\gamma$, which arises because molecules at an interface feel unbalanced attractions, causes a jump. Taking $\vb n$ to point from fluid (1) into fluid (2),</p>
+$$@★ Stress jump at an interface (sign as derived below)@ \boldsymbol\sigma^{(1)}\cdot\vb n-\boldsymbol\sigma^{(2)}\cdot\vb n=-\gamma\kappa\,\vb n+\nabla_{\rm s}\gamma,\tag{1.78}$$
+<p>where $\kappa=\nabla_{\rm s}\cdot\vb n$ is the curvature ($2/R$ for a sphere of radius $R$; it is the sum of the two principal curvatures, twice what geometers call the mean curvature). $\nabla_{\rm s}$ is the <b>surface gradient</b>, the projection of $\nabla$ onto the tangent plane:</p>
+$$\nabla_{\rm s}\gamma=(\vb I-\vb n\otimes\vb n)\,\nabla\gamma,\qquad\nabla_{\rm s}\cdot\vb n=(\vb I-\vb n\otimes\vb n):\nabla\vb n.\tag{1.79}$$
+<p>Both normal and tangential stresses are involved. Only without surface tension is the stress continuous.</p>
+<div class="box check"><p class="bt">Check this in the notes (eqs. 1.78 and 1.82): sign of the curvature term</p><p>The notes print $+\gamma\kappa\vb n+\nabla_{\rm s}\gamma$. Test it on a drop at rest, $\boldsymbol\sigma=-p\vb I$, with $\vb n$ outward and $\kappa=2/R>0$: the printed form gives $p_{\rm inside}=p_{\rm outside}-2\gamma/R$. The Young–Laplace law says the pressure inside is <b>higher</b>, $p_{\rm inside}=p_{\rm outside}+2\gamma/R$, which needs $-\gamma\kappa\vb n$ as written above.</p></div>
+<fig name="laplace">Surface tension squeezes a drop, so the pressure inside exceeds the pressure outside by $2\gamma/R$.</fig>
+<details class="deriv"><summary>Added, step by step: force balance on the massless interface</summary>
+<p>Per unit area the interface feels: the traction from fluid (2), $\boldsymbol\sigma^{(2)}\cdot\vb n$; the traction from fluid (1), whose face has normal $-\vb n$, namely $-\boldsymbol\sigma^{(1)}\cdot\vb n$; and surface tension, $\nabla_{\rm s}\gamma-\gamma\kappa\vb n$ (a pull towards the centre of curvature plus a drag towards higher $\gamma$). The interface has no mass, so the three add to zero.</p></details>
+<widget name="laplace">Change the radius and surface tension of a water drop and read the excess pressure.</widget>
+
+<h3 id="n1-4-4d">Free surfaces</h3>
+<p>A free surface is the limit of an immiscible interface in which fluid (2), typically a gas, has negligible density, inertia and viscosity (liquid–vacuum or liquid–air). The kinematic condition says that the <mark>interface is a material surface and therefore moves with the fluid</mark>:</p>
+$$\frac{D}{Dt}(\text{surface})=0,\tag{1.80}$$
+<p>or, if the surface is $F(\vb x,t)=0$,</p>
+$$@Kinematic free-surface condition@ \frac{\pd F}{\pd t}+\vb u\cdot\nabla F=0.\tag{1.81}$$
+<p>The dynamic condition follows with $\rho^{(2)},\mu^{(2)}\to0$, keeping a prescribed external pressure and surface tension ($\vb n$ out of the liquid):</p>
+$$@Dynamic free-surface condition@ \boldsymbol\sigma^{(1)}\cdot\vb n=-p_{\rm ext}\,\vb n-\gamma\kappa\,\vb n+\nabla_{\rm s}\gamma.\tag{1.82}$$
+<p>Without surface-tension gradients the tangential stress vanishes and the surface is free-slip.</p>
+<p><b>Miscible</b> fluids have no sharp interface: they interpenetrate by molecular diffusion, surface tension is absent, and extra transport equations for the species concentrations are needed.</p>
+<p>Because the resulting problems are mathematically complex, analytical solutions are rare and numerical methods are used in most applications.</p>
+<flow title="Which condition applies at a boundary?">
+a?: What lies on the other side? @@ n1-4-4
+b?: Solid wall: is the fluid viscous? @@ n1-4-4b
+c: Another immiscible fluid or a gas @@ n1-4-4c
+d: Open boundary: inflow or outflow @@ n1-4-4a
+e*: Viscous: no slip. Inviscid: only no penetration @@ n1-4-4b
+f*: Move the surface with the fluid and balance stresses @@ n1-4-4d
+g*: Prescribe values at inflow, gradients or pressure at outflow @@ n1-4-4a
+a > b : solid
+a > c : fluid
+a > d : nothing
+b > e
+c > f
+d > g
+</flow>
+<nota>
+$t_0$ :: initial time :: where the data are given
+$\vb v_{\rm solid}$ :: velocity of the wall :: what the fluid must match
+$\gamma$ (in 1.78) :: surface tension (N m⁻¹) :: not the source rate or the adiabatic index
+$\kappa$ :: curvature $\nabla_{\rm s}\cdot\vb n$ (m⁻¹) :: how strongly the interface bends
+$\nabla_{\rm s}$ :: surface gradient :: variation along the interface only
+$F(\vb x,t)=0$ :: implicit equation of the free surface :: tracks its motion
+$p_{\rm ext}$ :: external pressure (Pa) :: applied by the outside gas
+</nota>
+
+<h3 id="n1-4-5">1.4.5 Computational fluid dynamics</h3>
+<div class="box margin"><p class="bt">Marking in the notes (pp. 32–33)</p><p>This whole subsection is crossed out in the annotated copy, which suggests it is not examinable. It is kept here for completeness.</p></div>
+<p><b>Computational fluid dynamics (CFD)</b> solves the fluid equations numerically. With modern supercomputers it is central in engineering, physics, meteorology and even entertainment (games, films, music videos). In astrophysics, simulations model the intergalactic and interstellar media, galaxy formation, stellar structure and evolution, and planet formation. Mathematically CFD gives approximate solutions of the PDEs with prescribed initial and boundary conditions.</p>
+<flow title="The CFD workflow">
+a: Choose domain, equations and boundary conditions @@ n1-4-5
+b: Discretise space and time @@ n1-4-5
+c: Time-step on high-performance computers @@ n1-4-5
+d*: Post-process: analyse and visualise @@ n1-4-5
+a > b
+b > c
+c > d
+</flow>
+<ul>
+<li><b>Modelling:</b> physical choices (equation of state, viscosity, magnetic fields) and mathematical assumptions.</li>
+<li><b>Discretisation:</b> continuous fields are replaced by values at discrete points in space and time.</li>
+<li><b>Space:</b> cells (<b>Eulerian</b> methods), particles (<b>Lagrangian</b> methods), or hybrid and moving meshes. <b>Adaptive mesh refinement (AMR)</b> adds resolution where it matters.</li>
+<li><b>Spatial derivatives:</b> finite differences, finite-volume fluxes or finite elements; e.g. $\pd_iu$ becomes a difference of neighbouring values over a length.</li>
+<li><b>Time:</b> $\pd_t$ is replaced by an update over a step $\Delta t$ (<b>time stepping</b>), limited by accuracy and numerical stability.</li>
+<li><b>Cost:</b> a state-of-the-art production run may take weeks or months of wall-clock time.</li></ul>
+
+<h2 id="n1-5">1.5 Simplified models of fluid motion</h2>
+<h3 id="n1-5-1">1.5.1 The ideal fluid ★</h3>
+<p><mark>A fluid fully characterised by its mass density, isotropic pressure and internal energy</mark> is called a <b>perfect, ideal or inviscid fluid</b>. <mark>The viscosity coefficients vanish and there are no viscous shear stresses</mark>: the stress reduces to an isotropic pressure term. The thermal conductivity is zero too, so heat conduction is absent.</p>
+<div class="box margin"><p class="bt">Handwritten note (p. 33)</p><p>Viscosity constant $\mu=0$ → no internal friction, only pressure forces remain. $\mu$ and $k=0$. Fields: $\rho,p,e$.</p></div>
+<p>All real fluids have positive viscosity. The ideal limit is nonetheless useful to isolate the role of inertia and pressure forces. The equations reduce to</p>
+$$@★ Euler: mass@ \frac{\pd\rho}{\pd t}+\nabla\cdot(\rho\vb u)=0$$
+$$@★ Euler: momentum@ \frac{\pd(\rho\vb u)}{\pd t}+\nabla\cdot(\rho\,\vb u\otimes\vb u)=\rho\vb g-\nabla p$$
+$$@★ Euler: energy@ \frac{\pd(\rho\xi)}{\pd t}+\nabla\cdot(\rho\xi\vb u)=\rho\,\vb u\cdot\vb g-\nabla\cdot(p\vb u)$$
+$$p=p(\rho,T),\qquad e=e(\rho,T).\tag{1.83}$$
+<p>Euler derived the first two in 1757 (<i>Principes généraux du mouvement des fluides</i>), among the earliest PDEs in mathematical physics; the energy equation came more than a century later. The momentum equation is the <b>Euler equation</b>, and the full system the <b>Euler equations</b>.</p>
+<table class="plain"><thead><tr><th></th><th>Newtonian viscous fluid</th><th>Ideal fluid</th></tr></thead><tbody>
+<tr><th>Stress</th><td>$(-p+\zeta\nabla\cdot\vb u)\delta_{ij}+2\mu\epsilon^{\rm s}_{ij}$</td><td>$-p\,\delta_{ij}$</td></tr>
+<tr><th>Heat flux</th><td>$-k\nabla T$</td><td>$0$</td></tr>
+<tr><th>Wall condition</th><td>no slip</td><td>no penetration only</td></tr>
+<tr><th>Entropy of a parcel (smooth flow)</th><td>increases or is exchanged by conduction</td><td>constant</td></tr></tbody></table>
+
+<h2 id="s4-sum">Part 4 summary and self-test</h2>
+<div class="box key"><p class="bt">Key takeaways</p><ul>
+<li>(1.73) is a closed set of ten relations for ten unknowns.</li>
+<li>Well posed: existence, uniqueness, continuous dependence.</li>
+<li>Dirichlet, Neumann, Robin.</li>
+<li>Viscous wall: no slip. Inviscid wall: no penetration.</li>
+<li>Interface: continuous velocity; stress jumps by surface-tension terms.</li>
+<li>Free surface: material surface, $\pd_tF+\vb u\cdot\nabla F=0$.</li>
+<li>Ideal fluid: $\mu=\zeta=k=0$, Euler equations.</li></ul></div>
+<quiz>
+? Prescribing the heat flux through a wall is a condition of which type?
++ Neumann
+- Dirichlet
+- Robin
+- Initial
+> The normal derivative of temperature is fixed.
+? At a stationary wall an inviscid fluid must satisfy
++ $\vb u\cdot\vb n=0$
+- $\vb u=0$
+- $p=0$
+- $\nabla\times\vb u=0$
+> It may slide along the wall.
+? Hadamard's requirements for a well-posed problem do NOT include
++ the solution is steady
+- a solution exists
+- the solution is unique
+- it depends continuously on the data
+> Well-posedness says nothing about steadiness.
+? Across a curved interface with surface tension, the normal stress
++ jumps
+- is continuous
+- vanishes on both sides
+- is undefined
+> Young–Laplace: $\Delta p=\gamma\kappa$.
+? Which assumption defines an ideal fluid?
++ zero viscosity and zero thermal conductivity
+- constant density
+- steady motion
+- no pressure
+> Incompressibility is a separate assumption.
+? The conservative form of a fluid equation has the structure
++ rate of change + divergence of flux = source
+- mass times acceleration = force only
+- flux = gradient of source
+- source = 0 always
+> This form underlies finite-volume methods.
+? The free-surface condition $\pd_tF+\vb u\cdot\nabla F=0$ states that
++ particles on the surface stay on it
+- the surface is flat
+- the pressure is constant
+- the flow is steady
+> $DF/Dt=0$.
+</quiz>
+<cards>
+Cauchy problem || Initial value problem: all fluid variables given throughout the domain at $t_0$
+Well posed (Hadamard) || A solution exists, is unique and depends continuously on the data
+Dirichlet, Neumann, Robin || Value; normal derivative or flux; linear combination
+No-slip condition || $\vb u=\vb v_{\rm solid}$
+Impermeability || $\vb u\cdot\vb n=\vb v_{\rm solid}\cdot\vb n$
+Young–Laplace law || $\Delta p=\gamma\kappa$, equal to $2\gamma/R$ for a sphere
+Kinematic free-surface condition || $\pd_tF+\vb u\cdot\nabla F=0$
+Ideal fluid || $\mu=\zeta=0$ and $k=0$; stress $-p\,\delta_{ij}$
+Internal energy equation || $\rho De/Dt=-p\nabla\cdot\vb u+\nabla\cdot(k\nabla T)+\zeta(\nabla\cdot\vb u)^2+2\mu\epsilon^{\rm s}_{ij}\epsilon^{\rm s}_{ij}$
+</cards>

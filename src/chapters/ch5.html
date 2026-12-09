@@ -1,0 +1,377 @@
+<chapter title="Sound, flow regimes and flow lines" pages="34–48">
+<div class="box roadmap"><p class="bt">What this part does</p>
+<p>The full equations are put to work. Tiny disturbances give <b>sound</b>. Simplifying labels (steady, incompressible, internal, external) tell which terms can be dropped. A pipe can be solved exactly (<b>Poiseuille flow</b>), and three kinds of curve make a velocity field visible.</p>
+<ol class="flow"><li>Linearise: sound</li><li>Classify the flow</li><li>Mach number</li><li>Solve the pipe</li><li>Visualise with flow lines</li></ol></div>
+
+<h2 id="s5-map">Part 5 mind map</h2>
+<p>Selecting an entry opens the place where it is explained. <b>Recall mode</b> hides the details for self-testing.</p>
+<mindmap>
+= Sound, regimes, flow lines :: Choose the approximation that fits the flow, then solve and visualise it
+# Sound waves @@ n1-6
+- Linearise about rest @@ n1-6
+- $\pd_t^2\rho_1=c_{\rm s}^2\nabla^2\rho_1$ @@ n1-6
+- $c_{\rm s}^2=K/\rho_0$ @@ n1-6
+- Adiabatic, not isothermal @@ n1-6a
+# Steady and incompressible @@ n1-7
+- Steady: $\pd_t=0$ @@ n1-7-1
+- Incompressible flow: $\nabla\cdot\vb u=0$ @@ n1-7-2
+- Incompressible fluid: $\rho$ constant @@ n1-7-3
+- Pressure enforces the constraint @@ n1-7-3b
+# Mach number @@ n1-7-4
+- $\mathrm{Ma}=u/c_{\rm s}$ @@ n1-7-4
+- $\delta\rho/\rho\sim\mathrm{Ma}^2$ @@ n1-7-3a
+- Subsonic to hypersonic @@ n1-7-4
+# Internal and external @@ n1-7-5
+- Fully developed: $\pd_x\vb u=0$ @@ n1-7-5a
+- Boundary layer @@ n1-7-5b
+- Entrance region @@ n1-7-5c
+# Poiseuille flow @@ n1-8
+- Parabolic profile @@ n1-8b
+- $\dot Q\propto R^4\tilde P/\mu$ @@ n1-8c
+# Flow visualisation @@ n1-9
+- Streamline: one instant @@ n1-9a
+- Pathline: one particle @@ n1-9b
+- Streakline: one injection point @@ n1-9c
+- All coincide in steady flow @@ n1-9d
+* Small disturbances obey a linear wave equation even though the fluid equations are non-linear.
+* Slow flow behaves as incompressible because density changes scale as the square of the Mach number.
+* Symmetry can reduce Navier–Stokes to an ordinary differential equation.
+</mindmap>
+<flow title="How the argument runs">
+a: Ideal fluid at rest, small kick @@ n1-6
+b*: Sound speed @@ n1-6a
+c: Compare flow speed with it: Mach number @@ n1-7-4
+d?: Is the Mach number small? @@ n1-7-3a
+e*: Treat the flow as incompressible @@ n1-7-2
+f*: Compressibility and shocks matter @@ n1-7-4
+a > b
+b > c
+c > d
+d > e : yes
+d > f : no
+</flow>
+
+<h2 id="n1-6">1.6 Small-amplitude perturbations and sound waves ★</h2>
+<p>Take an ideal fluid at rest with constant density $\rho_0$ and pressure $p_0$, without external forces, and perturb it slightly:</p>
+$$\rho=\rho_0+\rho_1,\qquad p=p_0+p_1,$$
+<p>with $\rho_1=\mathcal O(\eta\rho_0)$, $p_1=\mathcal O(\eta p_0)$ and $0<\eta\ll1$ a dimensionless small parameter. A velocity perturbation $\vb u_1$ is assumed to be $\mathcal O(\eta)$ as well, although $\vb u_0=0$. This is not automatic and is justified afterwards.</p>
+<details class="deriv" open><summary>Step by step: linearise</summary>
+<p>Insert into continuity and Euler and drop every term of order $\eta^2$ or higher. In continuity, $\nabla\cdot(\rho\vb u)=\rho_0\nabla\cdot\vb u_1+\nabla\cdot(\rho_1\vb u_1)$ and the second piece is second order. In Euler, $(\vb u_1\cdot\nabla)\vb u_1$ is second order.</p></details>
+$$@Linearised continuity@ \frac{\pd\rho_1}{\pd t}+\rho_0\nabla\cdot\vb u_1=0,\tag{1.84}$$
+$$@Linearised Euler@ \rho_0\frac{\pd\vb u_1}{\pd t}=-\nabla p_1.\tag{1.85}$$
+<details class="deriv" open><summary>Step by step: eliminate the velocity</summary>
+<p>Take the time derivative of (1.84):</p>
+$$\frac{\pd^2\rho_1}{\pd t^2}+\rho_0\frac{\pd}{\pd t}(\nabla\cdot\vb u_1)=0.\tag{1.86}$$
+<p>Take the divergence of (1.85):</p>
+$$\rho_0\nabla\cdot\frac{\pd\vb u_1}{\pd t}=-\nabla^2p_1.\tag{1.87}$$
+<p>Space and time derivatives commute, so subtracting gives</p>
+$$\frac{\pd^2\rho_1}{\pd t^2}=\nabla^2p_1.\tag{1.88}$$</details>
+<p>To close it, a <mark>relation between pressure and density perturbations</mark> is needed. It is given by the <b>bulk modulus</b>,</p>
+$$@Bulk modulus@ K=\rho\Big(\frac{\pd p}{\pd\rho}\Big)_X,\tag{1.89}$$
+<p>the derivative being taken along the thermodynamic process $X$ followed by the perturbation (isothermal, adiabatic). $K$ measures the resistance to uniform compression. Then $p_1=(K/\rho_0)\rho_1$ and</p>
+$$@★ Acoustic wave equation@ \frac{\pd^2\rho_1}{\pd t^2}=c_{\rm s}^2\,\nabla^2\rho_1,\tag{1.90}$$
+$$@★ Sound speed@ c_{\rm s}^2=\frac{K}{\rho_0}.\tag{1.91}$$
+<p>The <mark>acoustic wave equation describes the propagation of sound waves with velocity $c_{\rm s}$</mark>. Euler derived it in three dimensions in 1756; d'Alembert had derived the one-dimensional case ten years earlier.</p>
+<fig name="soundwave">A sound wave is a travelling pattern of compression and rarefaction; the molecules only oscillate about their places.</fig>
+<widget name="acoustic">A pressure pulse released at rest splits into two halves travelling in opposite directions at the sound speed.</widget>
+<h4>Justifying the assumption on $\vb u_1$</h4>
+<p>Let $L$ and $T$ be the length and time scales of the wave. Linearised continuity gives</p>
+$$@Acoustic scaling@ \frac{\rho_1}{T}\sim\rho_0\frac{u_1}{L}\;\Rightarrow\;\frac{u_1}{c_{\rm s}}\sim\frac{\rho_1}{\rho_0}\sim\eta,\tag{1.92}$$
+<p>using $L/T\sim c_{\rm s}$. So linear acoustics requires $u_1\ll c_{\rm s}$, and $\mathrm{Ma}=u_1/c_{\rm s}$ is the Mach number of the perturbation.</p>
+
+<h3 id="n1-6a">Isothermal or adiabatic?</h3>
+<p>For an ideal gas with <b>isothermal</b> perturbations, $p\propto\rho$ and so $K=p$:</p>
+$$@Isothermal sound speed (Newton)@ c_{\rm s}=\Big(\frac{k_{\rm B}T}{\mu_mm_{\rm u}}\Big)^{1/2}.\tag{1.93}$$
+<p>Newton obtained this in Book II of the <i>Principia</i>. For dry air ($\mu_m=28.97$) at $20\,{}^\circ$C it gives about $290\,{\rm m\,s^{-1}}$, while experiment gives $343\,{\rm m\,s^{-1}}$.</p>
+<div class="box check"><p class="bt">Check this in the notes (below eq. 1.93)</p><p>The notes call this an underestimate of about 18%. In fact $290$ is about $15\%$ below $343$; equivalently, the measured value is $18\%$ above the prediction.</p></div>
+<p><b>Laplace</b> resolved the discrepancy in 1816. Sound in a gas is not isothermal. If (i) no heat is exchanged (conduction in air is very slow) and (ii) microscopic equilibration is fast compared with the period, the process is <b>adiabatic</b>, $p\propto\rho^\gamma$ with $\gamma=c_p/c_V$:</p>
+$$@★ Adiabatic sound speed (Laplace)@ K=\gamma p\;\Rightarrow\;c_{\rm s}=\Big(\frac{\gamma k_{\rm B}T}{\mu_mm_{\rm u}}\Big)^{1/2}.\tag{1.94}$$
+<p>For a diatomic gas $\gamma=7/5$; for dry air $\gamma\simeq1.40$ gives $343\,{\rm m\,s^{-1}}$, in excellent agreement. In many astrophysical gases the temperature is set by heating and radiative cooling; if that balance acts faster than a sound crossing, the isothermal value applies.</p>
+<widget name="soundspeed">Compare Newton's and Laplace's sound speeds for different gases and temperatures.</widget>
+<h4>Sound in a moving fluid</h4>
+<p>With a background flow $\vb u_0$ the result generalises to (an exercise in the notes)</p>
+$$@Convected wave equation@ \frac{D_0^2\rho_1}{Dt^2}=c_{\rm s}^2\nabla^2\rho_1,\tag{1.95}$$
+$$\frac{D_0}{Dt}\equiv\pd_t+\vb u_0\cdot\nabla.\tag{1.96}$$
+<details class="deriv"><summary>Added: the exercise, step by step</summary>
+<p>Take $\vb u_0$ <b>uniform and constant</b>. Linearising gives $D_0\rho_1/Dt+\rho_0\nabla\cdot\vb u_1=0$ and $\rho_0\,D_0\vb u_1/Dt=-\nabla p_1$. Apply $D_0/Dt$ to the first, the divergence to the second, and subtract. $D_0/Dt$ commutes with $\nabla$ only because $\vb u_0$ does not vary. A sheared background would add further terms.</p></details>
+<p>Only wave propagation is treated here; source terms that generate waves are neglected.</p>
+<nota>
+$\rho_0,p_0$ :: uniform equilibrium values :: the state being disturbed
+$\rho_1,p_1,\vb u_1$ :: small perturbations :: the sound wave
+$\eta$ (here) :: smallness parameter :: later reused for the Kolmogorov length
+$K$ :: bulk modulus (Pa) :: stiffness against compression
+$c_{\rm s}$ :: sound speed (m s⁻¹) :: speed of pressure signals
+$\gamma=c_p/c_V$ :: adiabatic index :: 5/3 monatomic, 7/5 diatomic
+$X$ :: process held fixed in a derivative :: isothermal or adiabatic
+</nota>
+
+<h2 id="n1-7">1.7 Types of fluid flows and modelling regimes ★</h2>
+<h3 id="n1-7-1">1.7.1 Steady flow</h3>
+<p>A flow is <b>steady</b> if <mark>all fluid variables are independent of time at every point in space</mark>:</p>
+$$@Steady flow@ \frac{\pd}{\pd t}(\dots)=0.\tag{1.97}$$
+<p>Otherwise it is <b>unsteady</b> (transient).</p>
+<div class="box margin"><p class="bt">Handwritten note (p. 36)</p><p>Unsteady → turbulence.</p></div>
+<div class="box tip"><p class="bt">Added: careful with the arrow</p><p>Turbulent flows are always unsteady, but not every unsteady flow is turbulent: a sound wave or an oscillating plate is unsteady and perfectly orderly. Steady also does not mean unaccelerated, since $(\vb u\cdot\nabla)\vb u$ can be non-zero.</p></div>
+
+<h3 id="n1-7-2">1.7.2 Incompressible flow ★</h3>
+<p>A flow is <b>incompressible</b> if <mark>the density of each fluid element remains constant as it moves</mark>:</p>
+$$\frac{D\rho}{Dt}=\frac{\pd\rho}{\pd t}+(\vb u\cdot\nabla)\rho=0.\tag{1.98}$$
+<p>Eliminating $\pd_t\rho$ with continuity,</p>
+$$-\nabla\cdot(\rho\vb u)+(\vb u\cdot\nabla)\rho=-\rho\,\nabla\cdot\vb u=0.\tag{1.99}$$
+<p>For finite, non-zero density the <mark>incompressibility condition</mark> is</p>
+$$@★ Incompressibility@ \nabla\cdot\vb u=0.\tag{1.100}$$
+<p>Such velocity fields are <b>divergence-free</b> (solenoidal). The local rate of volume dilation vanishes everywhere: <mark>a fluid element may deform, but its volume does not change as it moves</mark>. A small dyed blob keeps its volume however it is stretched.</p>
+<fig name="blob">An incompressible flow stretches and folds a blob while keeping its volume (area, in two dimensions).</fig>
+
+<h3 id="n1-7-3">1.7.3 Incompressible fluid ★</h3>
+<p><mark>A fluid is incompressible if its mass density is constant in space and time</mark>:</p>
+$$@★ Incompressible fluid@ \rho={\rm const.}\tag{1.101}$$
+<p>This is a property of the <b>material</b>, whereas an incompressible <i>flow</i> is a property of a flow regime. <mark>For an incompressible fluid the continuity equation reduces to</mark></p>
+$$\nabla\cdot\vb u=0,\tag{1.102}$$
+<p>so every flow of an incompressible fluid is an incompressible flow, a special case with strictly constant density. (A stratified ocean can have incompressible flow with $\rho$ varying from parcel to parcel.)</p>
+<p>All real fluids are somewhat compressible. But <mark>flows whose characteristic speed $u$ is much smaller than the sound speed can be treated as incompressible to very good approximation</mark>. The relevant parameter is the <b>Mach number</b>,</p>
+$$@★ Mach number@ \mathrm{Ma}=\frac{u}{c_{\rm s}}.\tag{1.103}$$
+<p>The smaller $\mathrm{Ma}$, the better the approximation. <mark>Conventionally $\mathrm{Ma}\lesssim0.3$ is the practical criterion.</mark></p>
+<div class="box margin"><p class="bt">Handwritten note (p. 37)</p><p>$\rho=$ const, or $\mathrm{Ma}=u/c_{\rm s}\lesssim0.3$ → incompressible.</p></div>
+
+<h3 id="n1-7-3a">How density perturbations scale with the Mach number</h3>
+<details class="deriv" open><summary>Step by step</summary>
+<p>Take a steady compressible flow with speed scale $U$ and length scale $L$.</p>
+<p><b>1.</b> The inertial term scales as $\rho(\vb u\cdot\nabla)\vb u\sim\rho U^2/L$.</p>
+<p><b>2.</b> It is balanced by the pressure gradient, $\nabla p\sim\delta p/L$, so $\delta p\sim\rho U^2$.</p>
+<p><b>3.</b> From $c_{\rm s}^2=(\pd p/\pd\rho)_s$, small perturbations obey $\delta p\sim c_{\rm s}^2\,\delta\rho$.</p></details>
+$$@★ Density change at low Mach number@ \frac{\delta\rho}{\rho}\sim\frac{\delta p}{\rho c_{\rm s}^2}\sim\frac{U^2}{c_{\rm s}^2}=\mathrm{Ma}^2.$$
+<p>For $\mathrm{Ma}\ll1$ density variations are <b>second order</b>, hence very small. That is why incompressible models stay accurate even when pressure variations are significant. At $\mathrm{Ma}=0.3$, $\mathrm{Ma}^2\approx0.09$ (the actual density change of air brought to rest is about half that, $4.5\%$).</p>
+
+<h3 id="n1-7-3b">Euler equations for an incompressible ideal fluid</h3>
+<p>The Euler system has seven unknowns $(\rho,\vb u,p,e,T)$ and seven equations. For an <b>incompressible ideal fluid</b>, <mark>the density is constant and the velocity field divergence-free</mark>, and the momentum equation becomes</p>
+$$@★ Incompressible Euler@ \frac{\pd\vb u}{\pd t}+(\vb u\cdot\nabla)\vb u+\frac1\rho\nabla p=0,\qquad\nabla\cdot\vb u=0.\tag{1.104}$$
+<p>These determine $\vb u$ and $\nabla p$: four scalar unknowns, four equations. The energy equation <b>decouples</b>. Pressure is no longer a thermodynamic variable set by an equation of state; <b>it takes whatever values keep the flow incompressible</b>, acting as a Lagrange multiplier. Thermal quantities can be solved <i>after</i> the velocity.</p>
+<details class="adv"><summary>Added: the pressure equation</summary><p>Take the divergence of (1.104) and use $\nabla\cdot\vb u=0$: $\nabla^2p=-\rho\,\pd_iu_j\,\pd_ju_i$. The pressure obeys a Poisson equation, so it responds instantly everywhere: sound has become infinitely fast.</p></details>
+<h4>The energy equation decouples: proof</h4>
+<details class="deriv" open><summary>Step by step</summary>
+<p>With $\rho$ constant, $\nabla\cdot\vb u=0$, no viscosity, $\vb q=0$, $\boldsymbol\sigma=-p\vb I$ and no body forces, the total energy equation is</p>
+$$\frac{\pd(\rho\xi)}{\pd t}+\nabla\cdot(\rho\xi\vb u)=-\nabla\cdot(p\vb u),\tag{1.105}$$
+<p>and in material form</p>
+$$\rho\frac{D}{Dt}\Big(e+\frac{u^2}{2}\Big)=-\nabla\cdot(p\vb u).\tag{1.106}$$
+<p>Take the scalar product of the Euler equation with $\vb u$ to obtain the kinetic-energy balance</p>
+$$\frac{\pd}{\pd t}\Big(\frac{u^2}{2}\Big)+\nabla\cdot\Big(\frac{u^2}{2}\vb u+\frac p\rho\vb u\Big)=0.\tag{1.107}$$
+<p>Subtract (1.107) from (1.106):</p></details>
+$$@Internal energy is passively advected@ \frac{De}{Dt}=0,\tag{1.108}$$
+$$\frac{\pd(\rho e)}{\pd t}+\nabla\cdot(\rho e\,\vb u)=0.\tag{1.109}$$
+<p>The internal-energy equation is <b>completely decoupled</b>: although it contains $\vb u$, it does not feed back into the equations for $\vb u$ and $p$. $e$ is a passive quantity; pressure only enforces incompressibility and redistributes kinetic energy.</p>
+<h4>Added: Bernoulli's theorem</h4>
+<details class="adv"><summary>A consequence worth knowing</summary><p>For steady incompressible ideal flow with gravity $\vb g=-\nabla\Phi$, (1.107) with sources reads $\vb u\cdot\nabla\big(\tfrac12u^2+p/\rho+\Phi\big)=0$. So $\tfrac12u^2+p/\rho+\Phi$ is constant along each streamline: where the flow speeds up, the pressure drops.</p></details>
+
+<h3 id="n1-7-4">1.7.4 The Mach number</h3>
+<p>For a body moving through a fluid,</p>
+$$\mathrm{Ma}=\frac{u_{\rm obj}}{c_{\rm s}},\tag{1.110}$$
+<p>with $c_{\rm s}$ the local sound speed of the surroundings. It matches the flow-based definition when the object sets the velocity scale. Motion is <b>subsonic</b> if $\mathrm{Ma}<1$ (compressibility weak, pressure disturbances outrun the object) and <b>supersonic</b> if $\mathrm{Ma}>1$ (compressibility essential).</p>
+<table class="plain"><thead><tr><th>Regime</th><th>Mach number</th></tr></thead><tbody>
+<tr><td>subsonic</td><td>$\mathrm{Ma}<1$</td></tr>
+<tr><td>transonic (mixed subsonic and supersonic regions)</td><td>$\mathrm{Ma}\approx1$</td></tr>
+<tr><td>supersonic</td><td>$1<\mathrm{Ma}\lesssim3$</td></tr>
+<tr><td>highly supersonic</td><td>$3\lesssim\mathrm{Ma}\lesssim5$</td></tr>
+<tr><td>hypersonic</td><td>$\mathrm{Ma}\gtrsim5$</td></tr></tbody></table>
+<widget name="machcone">Move a source faster than its own sound and watch the wavefronts pile up into a cone.</widget>
+<p><b>Hypersonic flow.</b> Much kinetic energy becomes internal energy, causing strong heating. In air this excites rotational and vibrational modes and, hotter still, dissociation and ionisation. The Space Shuttle re-entered at $\mathrm{Ma}\sim25$, wrapped in hot, partially ionised plasma, hence its thermal protection.</p>
+<p><b>Shocks.</b> At high Mach number the gas near a body must decelerate and compress over very short distances. Since pressure disturbances cannot travel upstream in supersonic flow, this happens through <b>shock waves</b>. Compression work converts kinetic into internal energy, with a strong temperature rise. The notes describe this heating as adiabatic but irreversible, not relying on viscosity or friction.</p>
+<div class="box check"><p class="bt">Check this in the notes (§1.7.4, a nuance on shocks)</p><p>The size of the entropy jump across a shock is fixed by the conservation laws and does not depend on the value of the viscosity. The irreversibility is nevertheless produced inside the thin shock front by viscosity and heat conduction (molecular collisions). Read "does not rely on friction" in that sense.</p></div>
+<p><b>Low Mach number.</b> Sound is much faster than the flow, so disturbances race ahead as sound waves and "announce" the approaching body; the fluid adjusts smoothly, pressure equilibrates quickly, and density hardly changes.</p>
+<p><b>Near $\mathrm{Ma}=1$.</b> Disturbances no longer travel much faster than the fluid; it loses the ability to adjust smoothly. Subsonic and supersonic regions coexist, sound waves are swept downstream and steepen into shock fronts, and strong irreversible heating may occur.</p>
+<nota>
+$\mathrm{Ma}$ :: Mach number :: flow or object speed over sound speed
+$U$, $L$ :: characteristic speed and length :: used for order-of-magnitude estimates
+$u_{\rm obj}$ :: speed of a body through the fluid :: sets the Mach number of flight
+$\sim$ :: "scales as" :: equality up to a factor of order one
+</nota>
+
+<h3 id="n1-7-5">1.7.5 Internal flow</h3>
+<p>An <b>internal flow</b> <mark>occurs inside a closed or partially closed conduit, where the fluid is in continuous contact with solid walls that constrain its motion</mark>. Viscous effects reach the whole cross-section: pipes, channels, ducts. Many internal flows evolve in space before reaching a simple asymptotic form, so <b>developing</b> and <b>fully developed</b> flows are distinguished.</p>
+<h3 id="n1-7-5a">Fully developed flow ★</h3>
+<p>A flow is <b>fully developed</b> if <mark>its velocity profile does not change along the main direction of the flow</mark>. For a pipe along $x$,</p>
+$$@★ Fully developed flow@ \frac{\pd\vb u}{\pd x}=\vb 0,\tag{1.111}$$
+<p>although the velocity may vary across the pipe. Physically it is a <mark>balance between the driving pressure forces and the resisting viscous stresses</mark>. Afterwards the profile keeps its shape and only the pressure falls, linearly. Since streamwise derivatives vanish, Navier–Stokes simplifies greatly, which is why analytical solutions exist.</p>
+<h3 id="n1-7-5b">Boundary layer</h3>
+<p>A <b>boundary layer</b> is a <mark>thin region near a solid surface where viscosity enforces the no-slip condition</mark>, producing <mark>large velocity gradients</mark>, while the flow outside is essentially inviscid.</p>
+<h3 id="n1-7-5c">Entrance (developing) region</h3>
+<p>Near the inlet the flow is generally <i>not</i> fully developed. Fluid enters with an almost uniform profile, but must be at rest at the walls. Thin boundary layers form and grow downstream, so the velocity depends on both directions:</p>
+$$\vb u=\vb u(r,x),\qquad\frac{\pd\vb u}{\pd x}\neq\vb 0.\tag{1.112}$$
+<p>All Navier–Stokes terms matter and no simple analytical solution exists. <b>Only after the boundary layers have merged across the whole cross-section does the flow become fully developed.</b> Full development is an idealisation valid far from inlets, outlets and bends, yet extremely useful.</p>
+<fig name="entrance">Boundary layers grow from the walls and merge; beyond that point the profile no longer changes.</fig>
+<h3 id="n1-7-6">1.7.6 External flow</h3>
+<p>An <b>external flow</b> occurs around a solid object immersed in an unbounded fluid, such as air around a car.</p>
+<fig name="external">Flow past a body: a boundary layer on its surface and a wake behind it.</fig>
+
+<h2 id="n1-8">1.8 Poiseuille flow ★</h2>
+<p>An example of solving the equations in a highly symmetric system: the <b>steady, ordered flow of an incompressible Newtonian fluid</b> of constant viscosity in an <b>infinitely long cylindrical pipe</b> of radius $R$, driven by a constant pressure gradient along the axis. Cylindrical coordinates $(r,\theta,x)$ are used, with $x$ along the axis.</p>
+<fig name="pipecoords">Cylindrical coordinates aligned with the pipe.</fig>
+<p><mark>By symmetry the flow is axisymmetric and invariant under translations along the axis, so all partial derivatives of the velocity with respect to $\theta$ and $x$ vanish.</mark> There is no preferred transverse direction, and the velocity has only an axial component:</p>
+$$@★ Pipe-flow ansatz@ \vb u=u_x(r)\,\vb e_x.$$
+<div class="box margin"><p class="bt">Handwritten note (p. 43)</p><p>★ $u_r=u_\theta=0$: $u_r\neq0$ would mean accumulation, $u_\theta\neq0$ would mean rotation of the fluid. $\pd u/\pd\theta$ and $\pd u/\pd x$ vanish (invariance under translation).</p></div>
+<h3 id="n1-8a">Three ways to justify it</h3>
+<ol><li><b>Symmetry.</b> Geometry and forcing are <mark>invariant under translations along the axis, rotations about it and reflections $\theta\to-\theta$</mark>, so there is no preferred radial or azimuthal direction.</li>
+<li><b>Physics.</b> <mark>A radial velocity would pile up or drain fluid at the impermeable wall or at the centre</mark>, contradicting steady incompressible flow. An azimuthal velocity would mean spontaneous rotation with no applied torque.</li>
+<li><b>Continuity.</b> With $\nabla\cdot\vb u=0$ in cylindrical coordinates,
+$$\frac1r\frac{\pd(ru_r)}{\pd r}+\frac1r\frac{\pd u_\theta}{\pd\theta}+\frac{\pd u_x}{\pd x}=0.$$
+Rotational invariance gives $\pd_\theta=0$ and, with no torque, $u_\theta=0$. Translation invariance gives $\pd_xu_x=0$, so $u_x=u_x(r)$. Then $\pd_r(ru_r)=0$, so $ru_r=$ const; since $u_r=0$ at $r=R$, $u_r=0$ everywhere.</li></ol>
+<h3 id="n1-8b">Solving the equation</h3>
+<p>For steady incompressible flow with constant viscosity (gravity neglected),</p>
+$$\rho(\vb u\cdot\nabla)\vb u=-\nabla p+\mu\nabla^2\vb u.$$
+<details class="deriv" open><summary>Step 1: evaluate each term along the axis</summary>
+<p>Convective term: $u_r\pd_ru_x+\dfrac{u_\theta}{r}\pd_\theta u_x+u_x\pd_xu_x=0$ identically. Pressure: $(\nabla p)_x=\pd_xp$. Viscous:</p>
+$$(\nabla^2\vb u)_x=\frac1r\frac{\pd}{\pd r}\Big(r\frac{\pd u_x}{\pd r}\Big).$$</details>
+$$@Axial momentum balance@ \frac\mu r\frac{\pd}{\pd r}\Big(r\frac{\pd u_x}{\pd r}\Big)=\frac{\pd p}{\pd x}.\tag{1.113}$$
+<div class="box margin"><p class="bt">Handwritten note (p. 44)</p><p>$\rho g$ is neglected. $(\nabla^2u)_x=\dfrac1r\dfrac{\pd}{\pd r}\Big(r\dfrac{\pd u_r}{\pd r}\Big)$.</p></div>
+<div class="box check"><p class="bt">Check the handwritten copy (p. 44)</p><p>In the margin the Laplacian is written with $u_r$. It should be the <b>axial</b> component $u_x$, as in the printed formula; $u_r$ is zero in this flow.</p></div>
+<details class="deriv" open><summary>Step 2: separate and integrate twice</summary>
+<p>The left side depends only on $r$ and the right side is constant. Define the positive constant $\tilde P\equiv-\pd p/\pd x>0$:</p>
+$$\frac{\d}{\d r}\Big(r\frac{\d u_x}{\d r}\Big)=-r\frac{\tilde P}{\mu}\;\Rightarrow\;r\frac{\d u_x}{\d r}=-r^2\frac{\tilde P}{2\mu}+C_1.$$
+<p>Divide by $r$ and integrate again:</p>
+$$u_x(r)=C_1\ln r-\frac{\tilde P}{4\mu}r^2+C_2.$$</details>
+<details class="deriv" open><summary>Step 3: apply the conditions</summary>
+<p>Finiteness on the axis forces $C_1=0$ (since $\ln r$ diverges). <mark>No slip at the wall, $u_x(R)=0$, gives $C_2=\tilde PR^2/(4\mu)$.</mark></p></details>
+$$@★ Poiseuille profile@ u_x(r)=\frac{\tilde P}{4\mu}\big(R^2-r^2\big).$$
+<p>A <b>parabola</b>: zero at the wall, maximum on the centre line.</p>
+<fig name="poiseuille">The parabolic profile, and the linearly decaying shear stress that goes with it.</fig>
+<h3 id="n1-8c">Mass flow rate: the Hagen–Poiseuille law</h3>
+<details class="deriv" open><summary>Step by step</summary>
+$$\dot Q=\rho\int_0^R2\pi r\,u_x(r)\,\d r=\frac{\pi\rho\tilde P}{2\mu}\int_0^R(R^2r-r^3)\,\d r=\frac{\pi\rho\tilde P}{2\mu}\Big(\frac{R^4}{2}-\frac{R^4}{4}\Big).$$</details>
+$$@★ Hagen–Poiseuille law@ \dot Q=\frac{\pi\rho R^4}{8\mu}\tilde P.$$
+<p>Found experimentally by Poiseuille (1838) and Hagen (1839). The derivation from Navier–Stokes is generally credited to Hagenbach (1860); Stokes had it in 1845 but did not publish, partly because he doubted the no-slip condition.</p>
+<div class="box example"><p class="bt">Added: what $R^4$ means</p><p>Halving the radius cuts the flow rate by a factor of 16 at the same pressure gradient. The mean speed is half the maximum, $\bar u=\tilde PR^2/(8\mu)$, and the wall shear stress is $\tilde PR/2$.</p></div>
+<widget name="poiseuille">Tune radius, viscosity and pressure gradient. The readout also gives the Reynolds number, which shows whether the laminar solution can be trusted.</widget>
+<nota>
+$R$ :: pipe radius (m) :: strongest influence on the flow rate
+$(r,\theta,x)$ :: cylindrical coordinates :: fitted to the symmetry
+$u_r,u_\theta,u_x$ :: radial, azimuthal, axial velocity :: only $u_x$ survives
+$\tilde P=-\pd p/\pd x$ :: driving pressure gradient (Pa m⁻¹) :: positive for flow along $+x$
+$\dot Q$ :: mass flow rate (kg s⁻¹) :: mass through a cross-section per second
+$C_1,C_2$ :: integration constants :: fixed by regularity and no slip
+</nota>
+
+<h2 id="n1-9">1.9 Visualisation of the fluid flow</h2>
+<p>To describe the structure of a flow, three geometrical objects built from the velocity field are useful.</p>
+<h3 id="n1-9a">Streamlines ★</h3>
+<p>Take a snapshot at a fixed time $t_0$. A <b>streamline</b> is <mark>a curve $\vb x(s)$ whose tangent is everywhere parallel to the instantaneous velocity field $\vb u(\vb x,t_0)$</mark>:</p>
+$$\frac{\d\vb x}{\d s}\parallel\vb u(\vb x,t_0),\tag{1.114}$$
+$$\frac{\d\vb x}{\d s}=\alpha(s)\,\vb u(\vb x,t_0),\tag{1.115}$$
+<p>where $s$ is any parameter along the curve and $\alpha(s)$ an arbitrary scalar function: only the <b>direction</b> of the tangent defines the line; $\alpha$ sets how fast it is traced. The curve does not depend on the parameterisation, so one may choose $\xi$ with</p>
+$$\d\xi=\alpha(s)\,\d s,\tag{1.116}$$
+$$\frac{\d\vb x}{\d\xi}=\vb u(\vb x,t_0).\tag{1.117}$$
+<p>Eliminating $\alpha$ by taking ratios of components gives a purely geometric equation:</p>
+$$@★ Streamline equations@ \frac{\d x}{u_x}=\frac{\d y}{u_y}=\frac{\d z}{u_z},\tag{1.118}$$
+$$\d\vb x\times\vb u(\vb x,t_0)=0.\tag{1.119}$$
+<p>Fluid particles do not cross streamlines <i>at that instant</i>. Streamlines give a <mark>purely instantaneous picture</mark> and are not material curves, so they cannot be seen directly by tracking particles. They can be reconstructed by measuring the velocity direction at many points (flags, tufts, probes).</p>
+<h3 id="n1-9b">Pathlines ★</h3>
+<p>A <b>pathline</b> is <mark>the trajectory followed by an individual fluid element as it moves in time</mark>:</p>
+$$@★ Pathline equation@ \frac{\d\vb x}{\d t}=\vb u(\vb x(t),t),\qquad\vb x(t_0)=\vb x_0.\tag{1.120}$$
+<p><mark>Pathlines represent the actual motion and depend on the whole time history of the velocity field.</mark> A pathline may cross itself, and different pathlines may pass through one point at different times. Dye or tracer particles injected briefly reveal pathlines.</p>
+<h3 id="n1-9c">Streaklines ★</h3>
+<p>Fix an <b>emission point</b> $\vb x_{\rm p}$. A <b>streakline</b> is <mark>the curve formed by all fluid elements that have passed through $\vb x_{\rm p}$ at earlier times</mark>. At observation time $t$ it consists of the points</p>
+$$\vb x(t;\tau),\qquad\tau\le t,\tag{1.121}$$
+<p>where $\vb x(t;\tau)$ is the position at $t$ of the particle that was at $\vb x_{\rm p}$ at time $\tau$. Continuous injection of dye or smoke at one point shows a streakline: the plume of a chimney.</p>
+<fig name="threelines">Redrawn from the idea of Figure 1.3: smoke from a chimney in a changing wind.</fig>
+<widget name="flowlines">Watch streamlines, a pathline and a streakline in a wind that swings with time. Set the swing to zero and the three coincide.</widget>
+<h3 id="n1-9d">Steady flow</h3>
+<p>In general the three <b>do not coincide</b>: streamlines show the instantaneous geometry, the others depend on the past. In a <b>steady</b> flow, $\vb u(\vb x,t)=\vb u(\vb x)$, the <mark>streamline and pathline equations reduce to the same autonomous ODE</mark>,</p>
+$$\frac{\d\vb x}{\d\xi}=\vb u(\vb x),\tag{1.122}$$
+<p>with $\xi$ either a curve parameter or the physical time. So they coincide <b>as sets of points in space</b>, though they may be parameterised differently. Streaklines coincide with them too: continuous injection fills the streamline through $\vb x_{\rm p}$ (only a finite piece if injection started recently).</p>
+<table class="plain"><thead><tr><th></th><th>Streamline</th><th>Pathline</th><th>Streakline</th></tr></thead><tbody>
+<tr><th>Fixed</th><td>time</td><td>particle</td><td>release point</td></tr>
+<tr><th>Varies</th><td>position along curve</td><td>time</td><td>release time</td></tr>
+<tr><th>Experiment</th><td>tufts, velocity probes</td><td>single tracer, long exposure</td><td>continuous dye or smoke</td></tr></tbody></table>
+
+<h3 id="n1-9e">Worked example: an unsteady shear flow</h3>
+<div class="box example"><p class="bt">Velocity field</p><p>$\vb u(x,y,t)=\big(a\,y\cos\omega t,\;0\big)$ with positive constants $a$ and $\omega$: motion only along $x$, but unsteady.</p></div>
+<details class="deriv" open><summary>Streamlines (<mark>tangent to the field at a fixed time $t_0$</mark>)</summary>
+$$\frac{\d y}{\d x}=\frac{u_y}{u_x}=\frac{0}{ay\cos\omega t_0}=0\;\Rightarrow\;y={\rm const}.$$
+<p>At every instant they are horizontal lines (when $\cos\omega t_0=0$ the velocity vanishes everywhere and there are no streamlines).</p></details>
+<details class="deriv" open><summary>Pathlines (<mark>trajectories of individual particles</mark>)</summary>
+<p>Integrate $\d x/\d t=ay\cos\omega t$ and $\d y/\d t=0$ from $(x_0,y_0)$ at $t_0$:</p>
+$$y=y_0,\qquad x(t)=x_0+\frac{ay_0}{\omega}\big[\sin\omega t-\sin\omega t_0\big].$$
+<p>Each particle oscillates in $x$ about $x_0-\dfrac{ay_0}{\omega}\sin\omega t_0$ with amplitude $a|y_0|/\omega$.</p></details>
+<details class="deriv" open><summary>Streaklines (<mark>all particles that passed through $(x_s,y_s)$</mark>)</summary>
+<p>A particle released at time $\tau$ is at</p>
+$$y=y_s,\qquad x(t;\tau)=x_s+\frac{ay_s}{\omega}\big[\sin\omega t-\sin\omega\tau\big].$$
+<p>Varying $\tau$ with $t$ fixed fills a finite interval, because $-1\le\sin\omega\tau\le1$. The streakline is a horizontal segment centred at $x_s+\dfrac{ay_s}{\omega}\sin\omega t$ of fixed length $2a|y_s|/\omega$, assuming the source has emitted "for ever".</p></details>
+<fig name="exampleflow">The three curves of the worked example.</fig>
+<nota>
+$s$, $\xi$ :: parameters along a curve :: label points; $\xi$ here is not the total energy
+$\alpha(s)$ :: arbitrary scale factor :: only the direction matters
+$t_0$ :: snapshot or release instant :: fixed in a streamline
+$\tau$ (in 1.121) :: release time of a particle :: varies along a streakline
+$\vb x_{\rm p}$ :: emission point :: where dye is injected
+</nota>
+
+<h2 id="s5-sum">Part 5 summary and self-test</h2>
+<div class="box key"><p class="bt">Key takeaways</p><ul>
+<li>Sound: $\pd_t^2\rho_1=c_{\rm s}^2\nabla^2\rho_1$, with $c_{\rm s}^2=\gamma p/\rho$ for adiabatic waves.</li>
+<li>Steady: $\pd_t=0$. Incompressible flow: $\nabla\cdot\vb u=0$. Incompressible fluid: $\rho=$ const.</li>
+<li>$\delta\rho/\rho\sim\mathrm{Ma}^2$; incompressible for $\mathrm{Ma}\lesssim0.3$.</li>
+<li>Poiseuille: $u_x=\tilde P(R^2-r^2)/4\mu$, $\dot Q=\pi\rho R^4\tilde P/8\mu$.</li>
+<li>Streamlines, pathlines, streaklines coincide only in steady flow (as point sets).</li></ul></div>
+<quiz>
+? Why was Newton's sound speed too low?
++ He assumed isothermal rather than adiabatic compression
+- He neglected viscosity
+- Air is incompressible
+- He used the wrong density only
+> Laplace's factor $\sqrt\gamma$ fixes it.
+? At fixed composition, the sound speed of an ideal gas depends on
++ temperature only
+- pressure only
+- density only
+- the amplitude of the wave
+> $c_{\rm s}\propto\sqrt{\gamma T/\mu_m}$.
+? A flow with $\mathrm{Ma}=0.1$ has relative density variations of order
++ $0.01$
+- $0.1$
+- $0.3$
+- $1$
+> $\delta\rho/\rho\sim\mathrm{Ma}^2$.
+? Which statement is correct?
++ Every flow of an incompressible fluid is an incompressible flow
+- Every incompressible flow has uniform density
+- Incompressible flow means steady flow
+- Gases can never flow incompressibly
+> The converse of the first statement fails (e.g. stratified fluids).
+? In fully developed pipe flow, along the axis
++ the velocity profile is unchanged and the pressure falls linearly
+- the pressure is constant
+- the speed increases linearly
+- the boundary layers keep growing
+> Pressure force balances viscous stress.
+? Doubling the radius of a pipe at the same pressure gradient multiplies the laminar flow rate by
++ 16
+- 2
+- 4
+- 8
+> $\dot Q\propto R^4$.
+? Continuous smoke from a chimney traces a
++ streakline
+- streamline
+- pathline
+- vortex sheet only
+> All particles released from one point.
+? The curve tangent to the velocity field at one instant is a
++ streamline
+- pathline
+- streakline
+- material line
+> A snapshot of the field.
+</quiz>
+<cards>
+Acoustic wave equation || $\pd_t^2\rho_1=c_{\rm s}^2\nabla^2\rho_1$
+Adiabatic sound speed || $c_{\rm s}=\sqrt{\gamma k_{\rm B}T/(\mu_mm_{\rm u})}$
+Incompressibility condition || $\nabla\cdot\vb u=0$
+Mach number || $\mathrm{Ma}=u/c_{\rm s}$
+Hypersonic || $\mathrm{Ma}\gtrsim5$
+Fully developed flow || The velocity profile does not change along the flow direction
+Boundary layer || Thin region where viscosity enforces no slip, with large velocity gradients
+Poiseuille profile || $u_x=\tilde P(R^2-r^2)/(4\mu)$
+Hagen–Poiseuille law || $\dot Q=\pi\rho R^4\tilde P/(8\mu)$
+Streamline || Tangent to the velocity field at one instant
+Pathline || Trajectory of one fluid element
+Streakline || Locus of all elements that passed through one point
+</cards>
